@@ -138,7 +138,7 @@ header.sc{box-shadow:0 2px 0 var(--line)}
     <select class="sort" id="sort" aria-label="정렬"><option value="rec">추천순</option><option value="name">이름순</option></select></div>
 
 <style>
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,262px),1fr));gap:20px;padding-bottom:80px;perspective:1000px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:16px;padding-bottom:80px;perspective:1000px}
 .card{--hc:var(--pink);position:relative;background:var(--c);border:2px solid color-mix(in srgb,var(--hc) 30%,var(--line));border-radius:24px;padding:9px 9px 14px;box-shadow:0 6px 0 var(--sh);cursor:pointer;text-align:left;display:flex;flex-direction:column;gap:10px;opacity:0;transform:translateY(30px) scale(.92);transition:transform .5s var(--spring),box-shadow .3s,opacity .5s var(--e),border-color .3s}
 .card.in{opacity:1;transform:none}
 .card.in:hover{box-shadow:0 12px 0 color-mix(in srgb,var(--hc) 35%,var(--sh));border-color:var(--hc)}
@@ -168,6 +168,8 @@ header.sc{box-shadow:0 2px 0 var(--line)}
 .go svg:last-child{transition:transform .4s var(--spring)}
 .card:hover .go{background:var(--hc);color:#fff}
 .card:hover .go svg:last-child{transform:translateX(4px)}
+@media(min-width:601px){.card{max-width:280px}.nm{font-size:17px}.pr{font-size:19px}.go{height:36px;font-size:14px}}
+@media(max-width:600px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.card{padding:6px 6px 10px;border-radius:18px;box-shadow:0 4px 0 var(--sh)}.ph{border-radius:13px;aspect-ratio:4/3}.cnt{right:6px;bottom:6px;font-size:11px;padding:2px 7px}.cb{padding-inline:3px;gap:3px}.tg{font-size:11px;padding:1px 8px}.nm{font-size:15px}.ds{display:none}.row{margin-top:4px;flex-wrap:wrap;gap:4px}.pr{font-size:17px}.st{font-size:11px;padding:2px 8px}.go{display:none}}
 .empty{grid-column:1/-1;color:var(--sub);padding:40px 0;text-align:center}
 @media(max-width:600px){.tools{flex-direction:column;align-items:stretch}.sort{height:42px;font-size:15px;width:100%}.tools>*{max-width:100%}.grid{gap:16px}}
 </style>
@@ -237,7 +239,7 @@ header.sc{box-shadow:0 2px 0 var(--line)}
 .totop.on{opacity:1;transform:none}
 .totop:hover{transform:translateY(-4px)}
 .totop svg{width:20px;height:20px}
-footer{padding:26px 0 34px;color:var(--sub);font-size:12px;text-align:center}
+footer{padding:26px 0 90px;color:var(--sub);font-size:12px;text-align:center}
 footer .paws{display:flex;justify-content:center;gap:10px;margin-bottom:10px;color:var(--pink)}
 footer .paws svg{animation:bob 2.4s ease-in-out infinite}
 footer .paws svg:nth-child(2){animation-delay:.3s;color:var(--sky)}footer .paws svg:nth-child(3){animation-delay:.6s;color:var(--mint)}
@@ -383,15 +385,19 @@ lights();let lt;addEventListener("resize",()=>{clearTimeout(lt);lt=setTimeout(li
  function tick(){x.clearRect(0,0,W,H);const col=dark()?"255,255,255":"150,185,212";for(const f of F){f.y+=f.s;f.w+=.012;f.x+=Math.sin(f.w)*.35;if(f.y>H+10)Object.assign(f,mk(false));x.beginPath();x.arc(f.x,f.y,f.r,0,6.283);x.fillStyle=`rgba(${col},${f.o})`;x.fill()}if(!document.hidden)requestAnimationFrame(tick)}
  size();addEventListener("resize",size);document.addEventListener("visibilitychange",()=>{if(!document.hidden)requestAnimationFrame(tick)});requestAnimationFrame(tick)})();
 
-/* 캐럴 — 징글벨(1857, 저작권 만료 곡)을 오르골 소리로 직접 연주해요. 파일 없이 브라우저에서 만들어요. */
-(()=>{const btn=$("#music"),txt=$("#mTxt");let ac,master,timer,on=false,beat=0,next=0;const BPM=168,SB=60/BPM;
+/* 캐럴 — 징글벨(1857, 저작권 만료 곡)을 빠른 템포에 썰매방울·드럼을 넣어 신나게 직접 연주해요. 파일 없이 브라우저에서 만들어요. */
+(()=>{const btn=$("#music"),txt=$("#mTxt");let ac,master,timer,on=false,beat=0,next=0;const BPM=208,SB=60/BPM;
  const N={C:0,D:2,E:4,F:5,G:7,A:9,B:11},hz=n=>{const m=n.match(/([A-G])(#?)(\d)/);return 440*Math.pow(2,(N[m[1]]+(m[2]?1:0)+(+m[3]+1)*12-69)/12)};
  const MEL="E5 1,E5 1,E5 2,E5 1,E5 1,E5 2,E5 1,G5 1,C5 1.5,D5 .5,E5 4,F5 1,F5 1,F5 1.5,F5 .5,F5 1,E5 1,E5 1,E5 .5,E5 .5,E5 1,D5 1,D5 1,E5 1,D5 2,G5 2,E5 1,E5 1,E5 2,E5 1,E5 1,E5 2,E5 1,G5 1,C5 1.5,D5 .5,E5 4,F5 1,F5 1,F5 1.5,F5 .5,F5 1,E5 1,E5 1,E5 .5,E5 .5,G5 1,G5 1,F5 1,D5 1,C5 4".split(",").map(v=>{const[a,b]=v.split(" ");return[a,+b]});
  const BASS=["C3","C3","C3","C3","F3","C3","D3","G2","C3","C3","C3","C3","F3","C3","G2","C3"],FIFTH={C3:"G3",F3:"C4",D3:"A3",G2:"D3"};
- const LEN=MEL.reduce((s,[,d])=>s+d,0)+2,EV=[];{let t=0;for(const[n,d]of MEL){EV.push({t,f:hz(n),d,v:.22,b:1});t+=d}BASS.forEach((r,k)=>{EV.push({t:k*4,f:hz(r),d:1.6,v:.14});EV.push({t:k*4+2,f:hz(FIFTH[r]),d:1.6,v:.1})})}
+ const LEN=MEL.reduce((s,[,d])=>s+d,0),EV=[];{let t=0;for(const[n,d]of MEL){EV.push({t,f:hz(n),d,v:.22,b:1});t+=d}const TRI={C3:["C4","E4","G4"],F3:["F4","A4","C5"],D3:["D4","F#4","A4"],G2:["G3","B3","D4"]};
+ BASS.forEach((r,k)=>{for(let q=0;q<4;q++){const t=k*4+q;EV.push({t,f:hz(q%2?FIFTH[r]:r),d:.5,v:.16});EV.push({t,k:q%2?"snare":"kick"});TRI[r].forEach(n=>EV.push({t:t+.5,f:hz(n),d:.35,v:.045}));EV.push({t,k:"bell"});EV.push({t:t+.5,k:"bell"})}})}
+ let NB;function noise(){if(NB)return NB;NB=ac.createBuffer(1,ac.sampleRate*.5,ac.sampleRate);const d=NB.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;return NB}
+ function drum(k,t){if(k==="kick"){const o=ac.createOscillator(),g=ac.createGain();o.frequency.setValueAtTime(140,t);o.frequency.exponentialRampToValueAtTime(45,t+.12);g.gain.setValueAtTime(.55,t);g.gain.exponentialRampToValueAtTime(.001,t+.18);o.connect(g).connect(master);o.start(t);o.stop(t+.2);return}
+  const n=ac.createBufferSource(),f=ac.createBiquadFilter(),g=ac.createGain();n.buffer=noise();f.type="highpass";f.frequency.value=k==="bell"?7000:1800;const v=k==="bell"?.07:.16,l=k==="bell"?.06:.12;g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+l);n.connect(f).connect(g).connect(master);n.start(t);n.stop(t+l+.02)}
  function bell(f,t,d,v,b){const o=ac.createOscillator(),g=ac.createGain();o.type=b?"sine":"triangle";o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.008);g.gain.exponentialRampToValueAtTime(.0008,t+d*SB+.7);o.connect(g).connect(master);o.start(t);o.stop(t+d*SB+.8);
   if(b){const o2=ac.createOscillator(),g2=ac.createGain();o2.frequency.value=f*3;g2.gain.setValueAtTime(0,t);g2.gain.linearRampToValueAtTime(v*.18,t+.004);g2.gain.exponentialRampToValueAtTime(.0005,t+.35);o2.connect(g2).connect(master);o2.start(t);o2.stop(t+.4)}}
- function sched(){while(next<ac.currentTime+.4){const lb=beat%LEN;for(const e of EV)if(e.t>=lb&&e.t<lb+.25)bell(e.f,next+(e.t-lb)*SB,e.d,e.v,e.b);beat+=.25;next+=.25*SB}}
+ function sched(){while(next<ac.currentTime+.4){const lb=beat%LEN;for(const e of EV)if(e.t>=lb&&e.t<lb+.25){const tt=next+(e.t-lb)*SB;e.k?drum(e.k,tt):bell(e.f,tt,e.d,e.v,e.b)}beat+=.25;next+=.25*SB}}
  function start(){try{if(!ac){ac=new(window.AudioContext||window.webkitAudioContext)();master=ac.createGain();master.gain.value=0;master.connect(ac.destination)}ac.resume();master.gain.cancelScheduledValues(ac.currentTime);master.gain.setTargetAtTime(.5,ac.currentTime,.4);if(!timer){next=ac.currentTime+.1;timer=setInterval(sched,60);sched()}on=true;ui()}catch(e){}}
  function stop(){if(!ac)return;master.gain.setTargetAtTime(0,ac.currentTime,.15);setTimeout(()=>{if(!on){clearInterval(timer);timer=null;ac.suspend()}},500);on=false;ui()}
  function ui(){btn.setAttribute("aria-pressed",on);btn.setAttribute("aria-label",on?"캐럴 끄기":"캐럴 켜기");txt.textContent=on?"캐럴 끄기":"캐럴 듣기"}
