@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>입양하세요 하우스</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Jua&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css">
 <style>
 /* 심플 모노톤 — 다크그레이 바탕, 흰색 강조, 검정 텍스트(버튼)
@@ -22,7 +22,7 @@
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth}
-body{margin:0;word-break:keep-all;background:var(--bg);color:var(--ink);font:15px/1.6 Pretendard,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+body{margin:0;word-break:keep-all;background:var(--bg);color:var(--ink);font:15px/1.65 "Gowun Dodum",Pretendard,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
 button,select{font:inherit;color:inherit}
 .j{font-family:Jua,Pretendard,sans-serif;font-weight:400;letter-spacing:0}
 svg.i{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
@@ -35,7 +35,8 @@ svg.i{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke
 .spk{position:fixed;z-index:60;width:8px;height:8px;pointer-events:none;border-radius:2px;animation:spk .7s var(--e) forwards}
 @keyframes spk{to{transform:translate(var(--x),var(--y)) rotate(200deg) scale(.2);opacity:0}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
-.j{font-family:Pretendard,system-ui,sans-serif!important;font-weight:700!important;letter-spacing:-.01em!important}
+.j{font-family:"Gowun Dodum",Pretendard,sans-serif!important;font-weight:400!important;letter-spacing:-.01em!important}
+.hero h1,.nm,.pr,.bh h2,.logo{-webkit-text-stroke:.35px currentColor}
 .card,.box{--hc:#d6d6d8!important}
 .logo b{background:#fff!important;color:#111!important;box-shadow:none!important;border-radius:10px!important}
 .top a{border-width:1px!important;background:transparent!important}
@@ -80,7 +81,7 @@ header.sc{box-shadow:0 2px 0 var(--line)}
 </style>
 <div class="prog" id="prog"></div>
 <header id="hdr"><div class="wrap top">
-  <div class="logo j"><b><svg class="i" viewBox="0 0 24 24"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/></svg></b><span id="shopName"></span></div>
+  <div class="logo j"><span id="shopName"></span></div>
   <a href="#all"><svg class="i" viewBox="0 0 24 24"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg>집 구경하기</a>
 </div></header>
 
@@ -110,7 +111,7 @@ header.sc{box-shadow:0 2px 0 var(--line)}
   
   <div class="wrap hin">
         <h1 class="j" id="ttl"></h1>
-    <p>집을 누르면 방마다 사진으로 구경할 수 있어요.</p>
+    <p>여러 테마로 꾸며진 하우스를 구경하고, 마음에 드는 집을 골라보세요.</p>
 
   </div>
 </section>
