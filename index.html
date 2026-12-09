@@ -142,7 +142,7 @@ header.sc{box-shadow:0 2px 0 var(--line)}
 </style>
 <main class="wrap" id="all">
   <div class="tools"><div class="tabs j" id="tabs"></div>
-    <select class="sort" id="sort" aria-label="정렬"><option value="rec">추천순</option><option value="name">이름순</option></select></div>
+    <select class="sort" id="sort" aria-label="정렬"><option value="rec">추천순</option><option value="low">낮은 가격순</option><option value="high">높은 가격순</option><option value="name">이름순</option></select></div>
 
 <style>
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:16px;padding-bottom:80px;perspective:1000px}
@@ -333,6 +333,8 @@ function drawList(){
  const list=HOUSES.filter(h=>cur==="전체"||h.tag===cur);
  const so=$("#sort").value;
  if(so==="name")list.sort((a,b)=>a.name.localeCompare(b.name,'ko'));
+ if(so==="low")list.sort((a,b)=>pr(a)-pr(b));
+ if(so==="high")list.sort((a,b)=>pr(b)-pr(a));
  list.sort((a,b)=>has(b)-has(a));
  $("#list").innerHTML=list.length?list.map((h,k)=>`<button class="card${has(h)?"":" out"}" data-id="${esc(h.id)}" style="--hc:${esc(h.color||"#d94848")};transition-delay:${RM?0:(k%4)*70}ms">
   <div class="ph">${img(h.images[0],h.name)}${h.images[1]?img(h.images[1],"","nx"):""}<span class="cnt">${I.pic}${h.images.length}</span></div>
