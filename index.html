@@ -8,20 +8,21 @@
 <link href="https://fonts.googleapis.com/css2?family=Jua&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css">
 <style>
-/* VOICE: 말랑하고 귀여운 펫 게임 상점, 짧은 말투
+/* SEASON: 크리스마스 — 빨강·초록·금색 단색, 눈 내림, 전구 줄, 캐럴(웹오디오 합성)
+   VOICE: 말랑하고 귀여운 펫 게임 상점, 짧은 말투
    IDEA: 스티커북 — 두꺼운 테두리와 납작한 그림자를 가진 스티커 카드
    PICTURE: 둥둥 떠다니는 발바닥·별·구름 + 흘러가는 사진 스티커 띠 + 사진 카드
    COLOUR/TYPE: 크림 바탕, 핑크 메인, 하늘·민트·노랑 보조 (단색 면만), Jua 제목 + Pretendard 본문
    LAYOUT: 상단 바 → 히어로 → 사진 띠 → 탭/정렬 → 카드 그리드 → 상세 팝업 */
 :root{color-scheme:light dark;
---bg:light-dark(#fff6ef,#1c1724);--c:light-dark(#ffffff,#272033);--c2:light-dark(#fff0f4,#30283e);
---line:light-dark(#f2dfe6,#3a3049);--ink:light-dark(#3b2c4a,#f7effc);--sub:light-dark(#8c7d9b,#ab9fbb);
---pink:#ff7fa8;--pinkd:light-dark(#f0628f,#ff96b8);--sky:#7cc4ff;--mint:#6fdcb6;--yel:#ffcf5c;--sh:light-dark(#f2dfe6,#140f1b);
+--bg:light-dark(#fbf6ee,#141a17);--c:light-dark(#ffffff,#1e2621);--c2:light-dark(#f8efe8,#26302a);
+--line:light-dark(#ecdfd3,#2f3a33);--ink:light-dark(#2f2a26,#f4efe8);--sub:light-dark(#857a70,#a8b0a9);
+--pink:#d94848;--pinkd:light-dark(#b8383b,#ff8a85);--sky:#8cc3e6;--mint:#2f9a68;--yel:#f2b544;--sh:light-dark(#ecdfd3,#0b0f0d);
 --spring:cubic-bezier(.34,1.56,.64,1);--e:cubic-bezier(.2,.8,.2,1)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 Pretendard,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+body{margin:0;word-break:keep-all;background:var(--bg);color:var(--ink);font:15px/1.6 Pretendard,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
 button,select{font:inherit;color:inherit}
 .j{font-family:Jua,Pretendard,sans-serif;font-weight:400;letter-spacing:0}
 svg.i{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
@@ -50,16 +51,36 @@ header.sc{box-shadow:0 2px 0 var(--line)}
 .top a{margin-left:auto;display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:600;color:var(--ink);text-decoration:none;background:var(--c);border:2px solid var(--line);padding:7px 14px;border-radius:999px;box-shadow:0 3px 0 var(--sh);transition:transform .3s var(--spring),box-shadow .2s}
 .top a:hover{transform:translateY(-2px);box-shadow:0 5px 0 var(--sh)}
 .top a:active{transform:translateY(2px);box-shadow:0 1px 0 var(--sh)}
+.lights{position:relative;display:flex;justify-content:space-between;height:16px;padding-inline:6px;overflow:hidden}
+.lights::before{content:"";position:absolute;left:0;right:0;top:2px;border-top:1.5px solid color-mix(in srgb,var(--mint) 55%,var(--line))}
+.lights i{position:relative;margin-top:3px;width:7px;height:10px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;background:var(--b);box-shadow:0 0 8px var(--b);animation:tw 1.8s ease-in-out infinite;animation-delay:var(--dl)}
+.lights i::before{content:"";position:absolute;left:1px;top:-3px;width:5px;height:3px;border-radius:1px;background:color-mix(in srgb,var(--ink) 45%,var(--line))}
+@keyframes tw{50%{opacity:.35;box-shadow:none}}
+#snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:9}
+.music{position:fixed;left:18px;bottom:18px;z-index:15;display:flex;align-items:center;gap:8px;height:48px;padding:0 16px 0 6px;border-radius:999px;border:2px solid var(--line);background:var(--c);color:var(--ink);cursor:pointer;box-shadow:0 4px 0 var(--sh);font-size:14px;font-weight:600;transition:transform .35s var(--spring),box-shadow .3s}
+.music:hover{transform:translateY(-3px)}
+.music b{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--pink);color:#fff;flex:none}
+.music b svg{width:17px;height:17px}
+.music[aria-pressed=true] b{background:var(--mint)}
+.music[aria-pressed=true] b svg{animation:wig 1.2s ease-in-out infinite}
+.music .bars{display:none;gap:2px;align-items:flex-end;height:14px}
+.music .bars i{width:3px;background:var(--mint);border-radius:2px;animation:eq .9s ease-in-out infinite}
+.music .bars i:nth-child(2){animation-delay:.2s}.music .bars i:nth-child(3){animation-delay:.45s}
+@keyframes eq{0%,100%{height:4px}50%{height:14px}}
+.music[aria-pressed=true] .bars{display:flex}
+@media(max-width:600px){.music{left:12px;bottom:12px;height:44px;font-size:13px;padding-right:13px}.music b{width:30px;height:30px}}
 </style>
 <div class="prog" id="prog"></div>
 <header id="hdr"><div class="wrap top">
   <div class="logo j"><b><svg class="i" viewBox="0 0 24 24"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/></svg></b><span id="shopName"></span></div>
   <a href="#all"><svg class="i" viewBox="0 0 24 24"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg>집 구경하기</a>
-</div></header>
+</div><div class="wrap lights" id="lights" aria-hidden="true"></div></header>
+<canvas id="snow" aria-hidden="true"></canvas>
 
 <style>
 .hero{position:relative;overflow:hidden;padding:44px 0 30px}
 .deco{position:absolute;inset:0;pointer-events:none}
+@media(max-width:600px){.deco svg:not(.m){display:none}}
 .deco svg{position:absolute;animation:bob var(--d,5s) ease-in-out infinite;animation-delay:var(--dl,0s)}
 .cloud{position:absolute;pointer-events:none;animation:drift linear infinite}
 @keyframes drift{from{transform:translateX(-30vw)}to{transform:translateX(130vw)}}
@@ -81,9 +102,9 @@ header.sc{box-shadow:0 2px 0 var(--line)}
 <section class="hero">
   <div class="deco" id="deco" aria-hidden="true"></div>
   <div class="wrap hin">
-    <span class="badge"><svg class="i" viewBox="0 0 24 24"><path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.6 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z"/></svg>입양하세요 꾸며진 집</span>
+    <span class="badge"><svg class="i" viewBox="0 0 24 24"><path d="M12 3l5 7h-3l4 6h-5v4h-2v-4H6l4-6H7z"/></svg>메리 크리스마스</span>
     <h1 class="j" id="ttl"></h1>
-    <p>마음에 드는 집을 골라 눌러보세요. 방마다 사진으로 구경할 수 있어요.</p>
+    <p>크리스마스에 꾸며둔 집들을 구경해 보세요. 집을 누르면 방마다 사진으로 볼 수 있어요.</p>
 
   </div>
 </section>
@@ -167,7 +188,7 @@ header.sc{box-shadow:0 2px 0 var(--line)}
 .stage{position:relative;border-radius:20px;overflow:hidden;background:#000}
 .track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
 .track::-webkit-scrollbar{display:none}
-.slide{flex:0 0 100%;scroll-snap-align:start;aspect-ratio:998/615;overflow:hidden;background:#000}
+.slide{flex:0 0 100%;scroll-snap-align:start;aspect-ratio:4/3;max-height:62vh;overflow:hidden;background:#000}
 .slide img{width:100%;height:100%;object-fit:contain;display:block;opacity:0;transform:scale(1.08);transition:opacity .6s var(--e),transform 1.4s var(--e)}
 .slide img.ld{opacity:1;transform:none}
 .nav{position:absolute;top:50%;translate:0 -50%;width:44px;height:44px;border-radius:50%;border:0;background:#fff;color:#3b2c4a;display:grid;place-items:center;cursor:pointer;box-shadow:0 3px 0 rgba(0,0,0,.25);transition:opacity .3s,transform .35s var(--spring)}
@@ -221,6 +242,7 @@ footer .paws{display:flex;justify-content:center;gap:10px;margin-bottom:10px;col
 footer .paws svg{animation:bob 2.4s ease-in-out infinite}
 footer .paws svg:nth-child(2){animation-delay:.3s;color:var(--sky)}footer .paws svg:nth-child(3){animation-delay:.6s;color:var(--mint)}
 </style>
+<button class="music" id="music" aria-pressed="false" aria-label="캐럴 켜기"><b><svg class="i" viewBox="0 0 24 24"><path d="M9 18V6l11-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/></svg></b><span id="mTxt">캐럴 듣기</span><span class="bars"><i></i><i></i><i></i></span></button>
 <button class="totop" id="totop" aria-label="맨 위로"><svg class="i" viewBox="0 0 24 24"><path d="M6 14l6-6 6 6"/></svg></button>
 <footer><div class="wrap"><div class="paws" id="paws"></div>입양하세요(Adopt Me!)는 Uplift Games의 게임이며, 이 페이지는 공식 사이트가 아닙니다.</div></footer>
 
@@ -232,6 +254,10 @@ footer .paws svg:nth-child(2){animation-delay:.3s;color:var(--sky)}footer .paws 
 const SHOP_NAME = "하우스 샘플";
 const PRICE = 7000;
 const HOUSES = [
+{color:"#b5705a",id:"witch-castle-sunset",tag:"할로윈",name:"노을 진 마녀의 성",en:"Witch Castle House",stock:true,price:5300,
+  desc:"노을 진 언덕 위에 세운 마녀의 성이에요.\n앙상한 나무와 묘비, 마녀 모자 모양 탑이 있는 정원을 지나면 거미줄과 촛대로 꾸민 차분한 실내가 나와요.",
+  list:["언덕 위 마녀의 성 외관","묘비와 마녀 모자 탑 정원","책장과 촛대가 있는 서재","캐노피 침대 방"],
+  images:[1,2,3,4,5].map(i=>`images/witch-castle-sunset-${i}.jpg`)},
 ];
 /* ==================================== */
 
@@ -248,6 +274,10 @@ const I={pic:`<svg class="i" viewBox="0 0 24 24"><rect x="3" y="5" width="18" he
  paw:(c,s)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="${c}"><ellipse cx="12" cy="16" rx="5" ry="4.2"/><circle cx="6" cy="10" r="2.2"/><circle cx="9.5" cy="6.5" r="2.2"/><circle cx="14.5" cy="6.5" r="2.2"/><circle cx="18" cy="10" r="2.2"/></svg>`,
  star:(c,s)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="${c}"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2l-6.1 3.4 1.4-6.8L2.2 9.1l6.9-.8z"/></svg>`,
  heart:(c,s)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="${c}"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 018-2.8A4.5 4.5 0 0120 10c0 5.8-8 11-8 11z"/></svg>`,
+ flake:(c,s)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="2" stroke-linecap="round"><path d="M12 2v20M3.3 7l17.4 10M3.3 17L20.7 7M9 4l3 2 3-2M9 20l3-2 3 2"/></svg>`,
+ tree:(c,s)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="${c}"><path d="M12 2l6 8h-3l5 7H4l5-7H6z"/><rect x="10.5" y="17" width="3" height="5" rx="1" fill="#8a5a3c"/></svg>`,
+ orn:(c,s)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24"><rect x="9.5" y="2" width="5" height="4" rx="1" fill="#c9a24a"/><circle cx="12" cy="14" r="8" fill="${c}"/><path d="M5 13h14" stroke="#fff" stroke-width="1.6" opacity=".7"/></svg>`,
+ gift:(c,s)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24"><rect x="3" y="9" width="18" height="12" rx="2" fill="${c}"/><rect x="2" y="6" width="20" height="4" rx="1.5" fill="${c}"/><path d="M12 6v15" stroke="#f2b544" stroke-width="2.4"/><path d="M12 6c-2-4-6-3-5 0M12 6c2-4 6-3 5 0" fill="none" stroke="#f2b544" stroke-width="2"/></svg>`,
  cloud:(s)=>`<svg width="${s}" height="${s*.55}" viewBox="0 0 100 55" fill="currentColor"><circle cx="30" cy="35" r="18"/><circle cx="52" cy="25" r="24"/><circle cx="74" cy="36" r="17"/><rect x="18" y="35" width="66" height="18" rx="9"/></svg>`};
 
 /* 제목 한 글자씩 튀어오르기 */
@@ -255,11 +285,11 @@ const T="입양하세요 하우스";
 $("#ttl").innerHTML=[...T].map((ch,k)=>ch===" "?" ":`<span class="${k>5?"p":""}" style="animation-delay:${.15+k*.06}s">${ch}</span>`).join("");
 
 /* 떠다니는 장식 */
-const C=["var(--pink)","var(--sky)","var(--mint)","var(--yel)"];
-const deco=[[4,18,"paw",30],[12,70,"star",22],[88,22,"heart",26],[93,68,"paw",34],[22,88,"heart",18],[76,86,"star",26],[50,8,"star",16],[64,60,"paw",20],[34,30,"star",14]];
-$("#deco").innerHTML=deco.map(([x,y,t,s],k)=>{const el=I[t](C[k%4],s);return el.replace("<svg",`<svg style="left:${x}%;top:${y}%;--d:${4+k%4}s;--dl:${-k*.7}s;--r:${k%2?12:-12}deg;opacity:.85"`)}).join("")+
+const C=["var(--pink)","var(--mint)","var(--sky)","var(--yel)"];
+const deco=[[4,18,"tree",34],[12,70,"orn",24],[88,22,"gift",28],[93,68,"tree",38],[22,88,"flake",20],[76,86,"orn",26],[50,8,"star",16],[64,60,"flake",18],[34,30,"star",14]];
+$("#deco").innerHTML=deco.map(([x,y,t,s],k)=>{const el=I[t](C[k%4],s);return el.replace("<svg",`<svg class="${[0,2,3,6].includes(k)?"m":""}" style="left:${x}%;top:${y}%;--d:${4+k%4}s;--dl:${-k*.7}s;--r:${k%2?12:-12}deg;opacity:.85"`)}).join("")+
  [[18,"10%",90,48],[60,"60%",130,30]].map(([top,_,s,d],k)=>`<div class="cloud" style="top:${top}%;color:var(--c);animation-duration:${d}s;animation-delay:${-k*20}s">${I.cloud(s)}</div>`).join("");
-$("#paws").innerHTML=I.paw("currentColor",18).repeat(3);
+$("#paws").innerHTML=I.tree("var(--mint)",18)+I.flake("var(--sky)",18)+I.gift("var(--pink)",18);
 
 /* 숫자 올라가기 */
 function count(el,to,suf){if(RM){el.textContent=to+suf;return}const t0=performance.now(),d=1200;const f=t=>{const p=Math.min(1,(t-t0)/d),e=1-Math.pow(1-p,3);el.textContent=Math.round(to*e)+suf;if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)}
@@ -272,6 +302,7 @@ const prices=[...new Set(live.map(pr))];
 /* 사진 띠 */
 const strip=HOUSES.map((h,k)=>`<button class="mi j" data-id="${esc(h.id)}" tabindex="-1" style="--r:${k%2?2.5:-2.5}deg">${img(h.images[0],h.name)}<span>${esc(h.name)}</span></button>`).join("");
 $("#mq").innerHTML=strip+strip;
+if(HOUSES.length<6)document.querySelector(".marq").style.display="none";
 
 /* 스크롤 */
 const hdr=$("#hdr"),pg=$("#prog"),tt=$("#totop");
@@ -279,7 +310,7 @@ addEventListener("scroll",()=>{const y=scrollY,m=document.documentElement.scroll
 tt.addEventListener("click",()=>scrollTo({top:0,behavior:RM?"auto":"smooth"}));
 
 /* 반짝이 터지기 */
-function burst(x,y){if(RM)return;const cs=["#ff7fa8","#7cc4ff","#6fdcb6","#ffcf5c"];for(let k=0;k<12;k++){const d=document.createElement("i");d.className="spk";const a=Math.PI*2*k/12+Math.random()*.4,r=40+Math.random()*40;d.style.cssText=`left:${x-4}px;top:${y-4}px;background:${cs[k%4]};--x:${Math.cos(a)*r}px;--y:${Math.sin(a)*r}px;border-radius:${k%3?"50%":"2px"}`;document.body.appendChild(d);setTimeout(()=>d.remove(),750)}}
+function burst(x,y){if(RM)return;const cs=["#d94848","#2f9a68","#f2b544","#8cc3e6"];for(let k=0;k<12;k++){const d=document.createElement("i");d.className="spk";const a=Math.PI*2*k/12+Math.random()*.4,r=40+Math.random()*40;d.style.cssText=`left:${x-4}px;top:${y-4}px;background:${cs[k%4]};--x:${Math.cos(a)*r}px;--y:${Math.sin(a)*r}px;border-radius:${k%3?"50%":"2px"}`;document.body.appendChild(d);setTimeout(()=>d.remove(),750)}}
 
 /* 탭 */
 const tags=["전체",...new Set(HOUSES.map(h=>h.tag))];
@@ -293,7 +324,7 @@ function drawList(){
  const so=$("#sort").value;
  if(so==="name")list.sort((a,b)=>a.name.localeCompare(b.name,'ko'));
  list.sort((a,b)=>has(b)-has(a));
- $("#list").innerHTML=list.length?list.map((h,k)=>`<button class="card${has(h)?"":" out"}" data-id="${esc(h.id)}" style="--hc:${esc(h.color||"#ff7fa8")};transition-delay:${RM?0:(k%4)*70}ms">
+ $("#list").innerHTML=list.length?list.map((h,k)=>`<button class="card${has(h)?"":" out"}" data-id="${esc(h.id)}" style="--hc:${esc(h.color||"#d94848")};transition-delay:${RM?0:(k%4)*70}ms">
   <div class="ph">${img(h.images[0],h.name)}${h.images[1]?img(h.images[1],"","nx"):""}<span class="cnt">${I.pic}${h.images.length}</span></div>
   <div class="cb"><span class="tg">${esc(h.tag)}</span><span class="nm j">${esc(h.name)}</span><span class="ds">${esc(h.desc)}</span>
   <div class="row"><span class="pr j">${won(pr(h))}</span><span class="st${stCls(h.stock)}"><i></i>${stTxt(h.stock)}</span></div>
@@ -310,7 +341,7 @@ function go(i){idx=Math.max(0,Math.min(n-1,i));track.scrollTo({left:track.client
 function mark(){document.querySelectorAll(".tb").forEach((b,j)=>{b.setAttribute("aria-current",j===idx);if(j===idx)b.scrollIntoView({block:"nearest",inline:"nearest",behavior:"smooth"})});document.querySelectorAll("#dots i").forEach((d,j)=>d.classList.toggle("on",j===idx));$("#prev").hidden=!idx;$("#next").hidden=idx>=n-1}
 function open(id){
  const h=HOUSES.find(x=>x.id===id);if(!h)return close(true);
- n=h.images.length;idx=0;$("#box").style.setProperty("--hc",h.color||"#ff7fa8");
+ n=h.images.length;idx=0;$("#box").style.setProperty("--hc",h.color||"#d94848");
  track.innerHTML=h.images.map((u,j)=>`<div class="slide">${img(u,`${h.name} ${j+1}`)}</div>`).join("");
  track.querySelectorAll("img").forEach(im=>{const d=()=>im.classList.add("ld");im.complete?requestAnimationFrame(d):im.addEventListener("load",d)});
  $("#dots").innerHTML=n>1?"<i></i>".repeat(n):"";
@@ -339,6 +370,38 @@ document.addEventListener("keydown",e=>{if(!$("#ov").classList.contains("on"))re
 addEventListener("hashchange",route);
 
 drawList();route();
+
+/* 전구 줄 */
+function lights(){const n=Math.max(10,Math.round(Math.min(innerWidth,1160)/34)),cs=["#d94848","#f2b544","#2f9a68","#8cc3e6"];$("#lights").innerHTML=Array.from({length:n},(_,k)=>`<i style="--b:${cs[k%4]};--dl:${(k%5)*.35}s"></i>`).join("")}
+lights();let lt;addEventListener("resize",()=>{clearTimeout(lt);lt=setTimeout(lights,200)});
+
+/* 눈 내리기 */
+(()=>{const cv=$("#snow");if(RM){cv.remove();return}const x=cv.getContext("2d");let W,H,F=[],dpr;
+ function size(){dpr=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;x.setTransform(dpr,0,0,dpr,0,0);const n=Math.round(Math.min(90,W/16));while(F.length<n)F.push(mk(true));F.length=n}
+ function mk(any){return{x:Math.random()*W,y:any?Math.random()*H:-10,r:1+Math.random()*2.6,s:.3+Math.random()*.9,w:Math.random()*6.28,o:.45+Math.random()*.5}}
+ const dark=()=>{const t=document.documentElement.dataset.theme;return t?t==="dark":matchMedia("(prefers-color-scheme:dark)").matches};
+ function tick(){x.clearRect(0,0,W,H);const col=dark()?"255,255,255":"150,185,212";for(const f of F){f.y+=f.s;f.w+=.012;f.x+=Math.sin(f.w)*.35;if(f.y>H+10)Object.assign(f,mk(false));x.beginPath();x.arc(f.x,f.y,f.r,0,6.283);x.fillStyle=`rgba(${col},${f.o})`;x.fill()}if(!document.hidden)requestAnimationFrame(tick)}
+ size();addEventListener("resize",size);document.addEventListener("visibilitychange",()=>{if(!document.hidden)requestAnimationFrame(tick)});requestAnimationFrame(tick)})();
+
+/* 캐럴 — 징글벨(1857, 저작권 만료 곡)을 오르골 소리로 직접 연주해요. 파일 없이 브라우저에서 만들어요. */
+(()=>{const btn=$("#music"),txt=$("#mTxt");let ac,master,timer,on=false,beat=0,next=0;const BPM=168,SB=60/BPM;
+ const N={C:0,D:2,E:4,F:5,G:7,A:9,B:11},hz=n=>{const m=n.match(/([A-G])(#?)(\d)/);return 440*Math.pow(2,(N[m[1]]+(m[2]?1:0)+(+m[3]+1)*12-69)/12)};
+ const MEL="E5 1,E5 1,E5 2,E5 1,E5 1,E5 2,E5 1,G5 1,C5 1.5,D5 .5,E5 4,F5 1,F5 1,F5 1.5,F5 .5,F5 1,E5 1,E5 1,E5 .5,E5 .5,E5 1,D5 1,D5 1,E5 1,D5 2,G5 2,E5 1,E5 1,E5 2,E5 1,E5 1,E5 2,E5 1,G5 1,C5 1.5,D5 .5,E5 4,F5 1,F5 1,F5 1.5,F5 .5,F5 1,E5 1,E5 1,E5 .5,E5 .5,G5 1,G5 1,F5 1,D5 1,C5 4".split(",").map(v=>{const[a,b]=v.split(" ");return[a,+b]});
+ const BASS=["C3","C3","C3","C3","F3","C3","D3","G2","C3","C3","C3","C3","F3","C3","G2","C3"],FIFTH={C3:"G3",F3:"C4",D3:"A3",G2:"D3"};
+ const LEN=MEL.reduce((s,[,d])=>s+d,0)+2,EV=[];{let t=0;for(const[n,d]of MEL){EV.push({t,f:hz(n),d,v:.22,b:1});t+=d}BASS.forEach((r,k)=>{EV.push({t:k*4,f:hz(r),d:1.6,v:.14});EV.push({t:k*4+2,f:hz(FIFTH[r]),d:1.6,v:.1})})}
+ function bell(f,t,d,v,b){const o=ac.createOscillator(),g=ac.createGain();o.type=b?"sine":"triangle";o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.008);g.gain.exponentialRampToValueAtTime(.0008,t+d*SB+.7);o.connect(g).connect(master);o.start(t);o.stop(t+d*SB+.8);
+  if(b){const o2=ac.createOscillator(),g2=ac.createGain();o2.frequency.value=f*3;g2.gain.setValueAtTime(0,t);g2.gain.linearRampToValueAtTime(v*.18,t+.004);g2.gain.exponentialRampToValueAtTime(.0005,t+.35);o2.connect(g2).connect(master);o2.start(t);o2.stop(t+.4)}}
+ function sched(){while(next<ac.currentTime+.4){const lb=beat%LEN;for(const e of EV)if(e.t>=lb&&e.t<lb+.25)bell(e.f,next+(e.t-lb)*SB,e.d,e.v,e.b);beat+=.25;next+=.25*SB}}
+ function start(){try{if(!ac){ac=new(window.AudioContext||window.webkitAudioContext)();master=ac.createGain();master.gain.value=0;master.connect(ac.destination)}ac.resume();master.gain.cancelScheduledValues(ac.currentTime);master.gain.setTargetAtTime(.5,ac.currentTime,.4);if(!timer){next=ac.currentTime+.1;timer=setInterval(sched,60);sched()}on=true;ui()}catch(e){}}
+ function stop(){if(!ac)return;master.gain.setTargetAtTime(0,ac.currentTime,.15);setTimeout(()=>{if(!on){clearInterval(timer);timer=null;ac.suspend()}},500);on=false;ui()}
+ function ui(){btn.setAttribute("aria-pressed",on);btn.setAttribute("aria-label",on?"캐럴 끄기":"캐럴 켜기");txt.textContent=on?"캐럴 끄기":"캐럴 듣기"}
+ let off=false;try{off=localStorage.getItem("carol")==="off"}catch(e){}
+ btn.addEventListener("click",e=>{e.stopPropagation();if(on){stop();try{localStorage.setItem("carol","off")}catch(e){}}else{start();try{localStorage.removeItem("carol")}catch(e){}}});
+ /* 브라우저는 소리 자동재생을 막아서, 처음 화면을 누르는 순간 바로 틀어요 */
+ const first=()=>{removeEventListener("pointerdown",first,true);removeEventListener("keydown",first,true);if(!off&&!on)start()};
+ if(!off){addEventListener("pointerdown",first,true);addEventListener("keydown",first,true);start()}
+ document.addEventListener("visibilitychange",()=>{if(!ac||!on)return;document.hidden?ac.suspend():ac.resume()});
+})();
 }
 </script>
 </body>
