@@ -261,6 +261,10 @@ footer .paws svg:nth-child(2){animation-delay:.3s;color:var(--sky)}footer .paws 
 const SHOP_NAME = "하우스 샘플";
 const PRICE = 7000;
 const HOUSES = [
+{color:"#4a6670",id:"japanese-dark-alley",tag:"일본풍",name:"어둑한 일본 뒷골목 하우스",en:"Japanese Dark Alley House",stock:true,price:6800,
+  desc:"안개 낀 일본 시골 골목을 그대로 옮겨놓은 하우스예요.\n횡단보도가 있는 도로를 따라 낡은 목조 상점가가 늘어서 있고, 전봇대 사이로 빨간 등불이 줄줄이 걸려 있어요.",
+  list:["횡단보도가 있는 골목 도로","낡은 목조 상점가","빨간 등불이 걸린 전봇대","안개 낀 숲 배경"],
+  images:[1,2,3].map(i=>`images/dark-alley-${i}.jpg`)},
 {color:"#3b4fb8",id:"lunar-night",tag:"일본풍",name:"달빛 일본 마을 하우스",en:"Lunar House",stock:true,price:7900,
   desc:"별이 쏟아지는 밤하늘 아래 일본식 마을을 꾸민 집이에요.\n보라색 벚꽃 나무와 도리이, 등불 길이 이어지고, 실내는 나무 바닥과 미닫이 문으로 차분하게 맞췄어요.",
   list:["은하수 밤하늘 정원","보라 벚꽃과 도리이 길","미닫이 문 거실과 주방","펫 동상이 있는 언덕 제단"],
