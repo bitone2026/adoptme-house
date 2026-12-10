@@ -117,6 +117,14 @@ header.sc{border-color:transparent}
 .buy small{display:block;font-size:12px;color:var(--sub);line-height:1.3}
 .buy b{font-size:24px;line-height:1.3}
 .buy .st{font-size:13px;padding:6px 12px;border-radius:999px;background:var(--c2)}
+.br{display:flex;align-items:center;gap:8px}
+.share{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 14px;border-radius:999px;border:0;background:#fff;color:#111;font-size:13.5px;cursor:pointer;transition:opacity .15s}
+.share svg{width:16px;height:16px}
+.share:active{opacity:.7}
+.share.done{background:#7fe0a8}
+.shint{margin:6px 0 0;font-size:12px;color:var(--sub)}
+.toast{position:fixed;left:50%;top:calc(16px + env(safe-area-inset-top));translate:-50% -20px;z-index:40;background:#fff;color:#111;font-size:14px;padding:10px 16px;border-radius:999px;opacity:0;pointer-events:none;transition:opacity .2s,translate .2s;white-space:nowrap}
+.toast.on{opacity:1;translate:-50% 0}
 @media (max-width:760px){
  .ov{padding:0;align-items:flex-end}
  .box{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr);width:100%;max-height:100dvh;border-radius:18px 18px 0 0;border-width:1px 0 0;transform:translateY(40px)}
@@ -176,7 +184,8 @@ footer{padding:10px 0 34px;color:#6c6c72;font-size:12px;text-align:center}
       <div class="more">
         <p class="desc" id="dDesc"></p>
         <ul class="inc" id="dList"></ul>
-        <div class="buy"><div><small>가격</small><b id="dPrice"></b></div><span class="st" id="dStock"></span></div>
+        <div class="buy"><div><small>가격</small><b id="dPrice"></b></div><div class="br"><span class="st" id="dStock"></span><button class="share" id="share" type="button"><svg class="i" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg><span>링크 복사</span></button></div></div>
+        <p class="shint">문의할 때 이 링크를 같이 보내 주세요.</p>
       </div>
     </div>
   </div>
@@ -326,7 +335,7 @@ const track=$("#track");
 function go(i){idx=Math.max(0,Math.min(n-1,i));track.scrollTo({left:track.clientWidth*idx,behavior:RM?"auto":"smooth"});mark()}
 function mark(){document.querySelectorAll(".tb").forEach((b,j)=>b.setAttribute("aria-current",j===idx));$("#pos").textContent=n>1?`${idx+1} / ${n}`:"";$("#prev").hidden=!idx;$("#next").hidden=idx>=n-1}
 function open(id){
- const h=LIST.find(x=>x.id===id);if(!h)return close(true);
+ const h=LIST.find(x=>x.id===id);if(!h)return close(true);curId=id;
  n=h.images.length;idx=0;
  track.innerHTML=h.images.map((u,j)=>`<div class="slide"><img src="${esc(u)}" alt="${esc(h.name)} ${j+1}" ${j?'loading="lazy"':""} decoding="async"></div>`).join("");
  $("#thumbs").innerHTML=n>1?h.images.map((u,j)=>`<button class="tb" data-j="${j}" aria-label="${j+1}번 사진"><img src="${esc(u)}" alt="" loading="lazy"></button>`).join(""):"";
@@ -362,8 +371,25 @@ tt.addEventListener("click",()=>scrollTo({top:0,behavior:RM?"auto":"smooth"}));
  bx.addEventListener("touchmove",e=>{if(y0===null)return;dy=Math.max(0,e.touches[0].clientY-y0);bx.style.transform=`translateY(${dy}px)`},{passive:true});
  bx.addEventListener("touchend",()=>{if(y0===null)return;bx.style.transition="";bx.style.transform="";if(dy>90)close();y0=null})}
 
+
+/* 링크 공유 */
+let curId="";
+let tt2;
+function showToast(t){const toast=$("#toast");toast.textContent=t;toast.classList.add("on");clearTimeout(tt2);tt2=setTimeout(()=>toast.classList.remove("on"),1800)}
+async function copyText(t){try{await navigator.clipboard.writeText(t);return true}catch(e){const a=document.createElement("textarea");a.value=t;a.style.position="fixed";a.style.opacity="0";document.body.appendChild(a);a.select();let ok=false;try{ok=document.execCommand("copy")}catch(_){}a.remove();return ok}}
+$("#share").addEventListener("click",async()=>{
+ const h=LIST.find(x=>x.id===curId);if(!h)return;
+ const url="https://house.quix.kr/#"+h.id;
+ const text=`${h.name} (${won(pr(h))})\n${url}`;
+ const ok=await copyText(text);
+ const b=$("#share");b.classList.add("done");b.querySelector("span").textContent=ok?"복사됨":"복사 실패";
+ showToast(ok?"링크를 복사했어요. 카톡에 붙여넣어 보내 주세요.":"복사가 안 됐어요. 주소창 링크를 복사해 주세요.");
+ setTimeout(()=>{b.classList.remove("done");b.querySelector("span").textContent="링크 복사"},1800);
+});
+
 drawList();route();
 }
 </script>
+<div class="toast" id="toast"></div>
 </body>
 </html>
