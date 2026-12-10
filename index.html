@@ -190,9 +190,11 @@ footer{padding:10px 0 34px;color:#6c6c72;font-size:12px;text-align:center}
 const SHOP_NAME = "하우스 샘플";
 const PRICE = 7000;
 const HOUSES = [
+{seller:"B",color:"#8a3a5a",id:"b-halloween-cat",tag:"할로윈",name:"할로윈 고양이 서커스 저택",en:"Queenslander House",stock:true,price:7100,
+  desc:"자주색 줄무늬 벽과 주황 기둥으로 꾸민 할로윈 저택이에요.\n호박과 거미줄 장식 사이로 통통한 고양이 인형이 곳곳에 있어요.",list:["샹들리에 달린 넓은 홀","거미줄 러그와 해골 카펫","호박 진열장","고양이 인형 서재"],images:[1,2,3,4,5].map(i=>`images/b-halloween-cat-${i}.jpg`)},
 ];
 /* 지금 보여줄 업자: "A" / "B" / "ALL" */
-const SHOW_SELLER = "ALL";
+const SHOW_SELLER = "B";
 const LIST = HOUSES.filter(h=>SHOW_SELLER==="ALL"||h.seller===SHOW_SELLER);
 /* ==================================== */
 
