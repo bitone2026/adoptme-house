@@ -153,7 +153,7 @@ footer{padding:10px 0 34px;color:#6c6c72;font-size:12px;text-align:center}
   </section>
   <div class="tools" id="tools">
     <div class="tabs" id="tabs"></div>
-    <select class="sort" id="sort" aria-label="정렬"><option value="low">낮은 가격순</option><option value="new">최신순</option><option value="high">높은 가격순</option><option value="name">이름순</option></select>
+    <select class="sort" id="sort" aria-label="정렬"><option value="new">최신순</option><option value="low">낮은 가격순</option><option value="high">높은 가격순</option><option value="name">이름순</option></select>
   </div>
   <div class="grid" id="list"></div>
 </main>
@@ -170,7 +170,7 @@ footer{padding:10px 0 34px;color:#6c6c72;font-size:12px;text-align:center}
       <div class="thumbs" id="thumbs"></div>
     </div>
     <div class="info">
-      <div class="ih"><div><span class="tg" id="dTag"></span><h2 id="dName"></h2></div>
+      <div class="ih"><div><h2 id="dName"></h2></div>
         <button class="x" id="close" aria-label="닫기"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
       <div class="more">
         <p class="desc" id="dDesc"></p>
@@ -274,13 +274,13 @@ $("#shopName").textContent=SHOP_NAME;
 $("#count").textContent=`하우스 ${LIST.length}개`;
 
 /* 탭 */
-const tags=["전체",...new Set(LIST.map(h=>h.tag))];
+const BANDS=[["전체",()=>true],["6천원 이하",p=>p<=6000],["6천원대",p=>p>6000&&p<7000],["7천원대",p=>p>=7000&&p<8000],["8천원 이상",p=>p>=8000]].filter(([n,f],i)=>!i||LIST.some(h=>f(pr(h))));
 let cur="전체";
-$("#tabs").innerHTML=tags.map(t=>`<button class="tab" aria-pressed="${t===cur}" data-t="${esc(t)}">${esc(t)}</button>`).join("");
+$("#tabs").innerHTML=BANDS.map(([t])=>`<button class="tab" aria-pressed="${t===cur}" data-t="${esc(t)}">${esc(t)}</button>`).join("");
 
 /* 카드 */
 function drawList(){
- const list=LIST.map((h,k)=>({h,k})).filter(({h})=>cur==="전체"||h.tag===cur);
+ const list=LIST.map((h,k)=>({h,k})).filter(({h})=>(BANDS.find(b=>b[0]===cur)||BANDS[0])[1](pr(h)));
  const so=$("#sort").value;
  if(so==="name")list.sort((a,b)=>a.h.name.localeCompare(b.h.name,"ko"));
  if(so==="low")list.sort((a,b)=>pr(a.h)-pr(b.h));
@@ -288,7 +288,7 @@ function drawList(){
  list.sort((a,b)=>has(b.h)-has(a.h));
  $("#list").innerHTML=list.length?list.map(({h},k)=>`<button class="card${has(h)?"":" out"}" data-id="${esc(h.id)}">
   <div class="ph"><img src="${esc(h.images[0])}" alt="${esc(h.name)}" width="1080" height="608" ${k<4?'fetchpriority="high"':'loading="lazy"'} decoding="async"><span class="cnt">${pic}${h.images.length}</span></div>
-  <div class="cb"><span class="tg">${esc(h.tag)}</span><span class="nm">${esc(h.name)}</span>
+  <div class="cb"><span class="nm">${esc(h.name)}</span>
   <div class="row"><span class="pr">${won(pr(h))}</span><span class="st${has(h)?"":" none"}">${stHTML(h)}</span></div></div>
  </button>`).join(""):`<div class="empty">등록된 집이 없어요.</div>`;
  document.querySelectorAll(".ph img").forEach(im=>{const d=()=>im.classList.add("ld");im.complete?d():im.addEventListener("load",d,{once:true})});
@@ -304,7 +304,7 @@ function open(id){
  n=h.images.length;idx=0;
  track.innerHTML=h.images.map((u,j)=>`<div class="slide"><img src="${esc(u)}" alt="${esc(h.name)} ${j+1}" ${j?'loading="lazy"':""} decoding="async"></div>`).join("");
  $("#thumbs").innerHTML=n>1?h.images.map((u,j)=>`<button class="tb" data-j="${j}" aria-label="${j+1}번 사진"><img src="${esc(u)}" alt="" loading="lazy"></button>`).join(""):"";
- $("#dTag").textContent=h.tag;$("#dName").textContent=h.name;$("#dDesc").textContent=h.desc||"";
+ $("#dName").textContent=h.name;$("#dDesc").textContent=h.desc||"";
  $("#dList").innerHTML=(h.list||[]).map(t=>`<li>${ok}<span>${esc(t)}</span></li>`).join("");
  $("#dPrice").textContent=won(pr(h));
  const s=$("#dStock");s.className="st"+(has(h)?"":" none");s.innerHTML=stHTML(h);
