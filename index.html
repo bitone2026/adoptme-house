@@ -153,7 +153,7 @@ footer{padding:10px 0 34px;color:#6c6c72;font-size:12px;text-align:center}
   </section>
   <div class="tools" id="tools">
     <div class="tabs" id="tabs"></div>
-    <select class="sort" id="sort" aria-label="정렬"><option value="new">최신순</option><option value="low">낮은 가격순</option><option value="high">높은 가격순</option><option value="name">이름순</option></select>
+    <select class="sort" id="sort" aria-label="정렬"><option value="low">낮은 가격순</option><option value="new">최신순</option><option value="high">높은 가격순</option><option value="name">이름순</option></select>
   </div>
   <div class="grid" id="list"></div>
 </main>
@@ -190,6 +190,8 @@ footer{padding:10px 0 34px;color:#6c6c72;font-size:12px;text-align:center}
 const SHOP_NAME = "하우스 샘플";
 const PRICE = 7000;
 const HOUSES = [
+{seller:"B",color:"#f29ab0",id:"b-dessert-wonderland",tag:"파스텔",name:"디저트 원더랜드 하우스",en:"Kawaii Dessert Wonderland",stock:true,price:7800,
+  desc:"도넛과 와플, 마카롱이 가득한 달콤한 놀이 하우스예요.\n토끼·곰 캐릭터 벽 장식과 미끄럼틀, 땡땡이 침대 방이 있어요.",list:["도넛·와플 디저트 거실","보라색 미끄럼틀 놀이방","캐릭터 벽 장식","땡땡이 이불 침대 방"],images:[1,2,3,4,5].map(i=>`images/b-dessert-wonderland-${i}.jpg`)},
 {seller:"B",color:"#c58ad0",id:"b-dessert-party",tag:"파스텔",name:"보랏빛 디저트 파티룸",en:"Dreamy Pastel Dessert Party",stock:true,price:6700,
   desc:"보라·분홍 줄무늬 벽에 디저트 장식이 가득한 파티 하우스예요.\n토끼 모양 아치 문, 하트 리본 벽, 열기구 의자와 컵케이크 소품이 있어요.",list:["토끼 얼굴 아치 문","하트 리본 장식 벽","열기구 모양 펫 침대","컵케이크와 마카롱 장식"],images:[1,2,3,4].map(i=>`images/b-dessert-party-${i}.jpg`)},
 {seller:"B",color:"#a9a3dc",id:"b-dreamy-plush",tag:"파스텔",name:"꿈빛 리본 인형 하우스",en:"Dreamy Pastel Kawaii Plush",stock:true,price:6500,
