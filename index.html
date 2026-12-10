@@ -191,7 +191,7 @@ footer{padding:10px 0 34px;color:#6c6c72;font-size:12px;text-align:center}
 const SHOP_NAME = "하우스 샘플";
 const PRICE = 7000;
 const HOUSES = [
-{seller:"B",color:"#d0704a",id:"b-heritage-town",tag:"전통",name:"노을빛 벚꽃 전통 마을",en:"Seoul Heritage Town",stock:true,price:34900,
+{seller:"B",color:"#d0704a",id:"b-heritage-town",tag:"전통",name:"노을 진 서울 전통 마을",en:"Seoul Heritage Town",stock:true,price:34900,
   desc:"노을이 지는 하늘 아래 기와지붕 건물들이 늘어선 큰 전통 마을이에요.\n벚꽃과 대나무 사이로 돌길과 물길이 이어지고, 창마다 따뜻한 불빛이 켜져 있어요.",list:["기와지붕 건물이 늘어선 큰길","벚꽃과 대나무 정원","마을을 가로지르는 물길","불빛이 켜진 등불 거리"],images:[1,2,3,4].map(i=>`images/b-heritage-town-${i}.jpg`)},
 {seller:"B",color:"#5a4a66",id:"b-bw-dollhouse",tag:"모노톤",name:"흑백 체크 인형의 집",en:"[Dark] Black & White Dollhouse | Tiny Home House",stock:true,price:5800,
   desc:"줄무늬 벽과 흑백 체크 바닥으로 꾸민 살짝 어두운 감성의 인형 집이에요.\n검은 샹들리에, 눈 모양 액자, 알파벳 블록 장식이 있어요.",list:["검은 샹들리에 거실","흑백 체크 러그","눈 모양 액자 침실","알파벳 블록 장식"],images:[1,2,3].map(i=>`images/b-bw-dollhouse-${i}.jpg`)},
@@ -279,7 +279,7 @@ $("#shopName").textContent=SHOP_NAME;
 $("#count").textContent=`하우스 ${LIST.length}개`;
 
 /* 탭 */
-const BANDS=[["전체",()=>true],["~6천원",p=>p<=6000],["6천원대",p=>p>6000&&p<7000],["7천원대",p=>p>=7000&&p<8000],["8천원~",p=>p>=8000]].filter(([n,f],i)=>!i||LIST.some(h=>f(pr(h))));
+const BANDS=[["전체",()=>true],["~6천원",p=>p<=6000],["6천원대",p=>p>6000&&p<7000],["7천원대",p=>p>=7000&&p<8000],["8천원대",p=>p>=8000&&p<10000],["1만원대",p=>p>=10000&&p<20000],["2만원~",p=>p>=20000]].filter(([n,f],i)=>!i||LIST.some(h=>f(pr(h))));
 let cur="전체";
 $("#tabs").innerHTML=BANDS.map(([t])=>`<button class="tab" aria-pressed="${t===cur}" data-t="${esc(t)}">${esc(t)}</button>`).join("");
 
