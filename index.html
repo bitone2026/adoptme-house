@@ -42,16 +42,22 @@ header.sc{border-color:transparent}
 .hero{padding:22px 0 8px}
 .hero h1{margin:0;font-size:clamp(24px,4vw,34px);line-height:1.2}
 .hero p{margin:6px 0 0;color:var(--sub);font-size:14px}
+.facts{margin-top:16px;display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line);border-radius:14px;background:var(--c);overflow:hidden}
+.fact{display:flex;align-items:center;gap:10px;padding:12px 14px;font-size:13.5px;color:#d4d4d8}
+.fact+.fact{border-left:1px solid var(--line)}
+.fact svg{width:18px;height:18px;flex:none;fill:none;stroke:var(--sub);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.fact b{display:block;color:var(--ink);font-size:14px;font-weight:600}
+.fact span{color:var(--sub);font-size:12.5px}
 
 /* 탭 + 정렬 */
 .tools{position:sticky;top:56px;z-index:9;background:rgba(22,22,23,.94);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid transparent;transition:border-color .2s;display:flex;align-items:center;gap:10px;padding:12px 0}
 .tabs{flex:1;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin-left:-2px;padding-left:2px}
 .tabs::-webkit-scrollbar{display:none}
-.tabs{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 18px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 18px),transparent);padding-right:14px}
 .tab{flex:none;height:34px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:none;color:var(--sub);font-size:14px;cursor:pointer;transition:background .15s,color .15s,border-color .15s}
 .tab:hover{color:var(--ink)}
 .tab[aria-pressed=true]{background:#fff;border-color:#fff;color:#111}
-.sort{flex:none;height:34px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--sub);padding:0 10px;font-size:13px;cursor:pointer}
+.lc{display:none}
+.sort{flex:none;height:34px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:0 30px 0 14px;font-size:14px;cursor:pointer;-webkit-appearance:none;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23a1a1a6' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 11px center}
 
 /* 카드 */
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:18px;padding:4px 0 60px}
@@ -80,8 +86,10 @@ header.sc{border-color:transparent}
  .cb{padding:9px 10px 11px}
  .tg{font-size:11.5px}.nm{font-size:15px;min-height:2.7em}.pr{font-size:15px}.row{padding-top:6px}.st{font-size:11px}
  .tools{padding:10px 0}
- .tools{flex-wrap:wrap;gap:8px}.tabs{flex:1 1 100%;order:2;flex-wrap:wrap;gap:5px;-webkit-mask-image:none;mask-image:none;padding-right:0}.sort{order:1;margin-left:auto}
- .tab{height:32px;padding:0 10px;font-size:13.5px}.sort{height:30px;padding:0 6px;font-size:12.5px}
+ .tools{flex-wrap:wrap;gap:10px 8px}.lc{display:block;order:0;font-size:13px;color:var(--sub)}.sort{order:1;margin-left:auto}
+ .tabs{order:2;flex:1 1 100%;display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:5px;margin-left:0;padding-left:0}
+ .tab{height:34px;padding:0 4px;font-size:13.5px}.sort{height:32px;padding:0 26px 0 11px;font-size:13.5px;background-position:right 9px center}
+ .facts{grid-template-columns:1fr}.fact+.fact{border-left:0;border-top:1px solid var(--line)}
 }
 
 /* 상세 */
@@ -159,8 +167,14 @@ footer{padding:10px 0 34px;color:#6c6c72;font-size:12px;text-align:center}
   <section class="hero">
     <h1>하우스 미리보기</h1>
     <p>여러 테마로 꾸며진 하우스를 구경하고, 마음에 드는 집을 골라보세요.</p>
+    <div class="facts">
+      <div class="fact"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><div><b>20~30분 안에 전달</b><span>입금 확인 후 바로 준비해요</span></div></div>
+      <div class="fact"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg><div><b>중개 거래 가능</b><span>원하시면 중개로 진행해요</span></div></div>
+      <div class="fact"><svg viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg><div><b>링크로 바로 문의</b><span>집 상세에서 링크를 복사해 보내주세요</span></div></div>
+    </div>
   </section>
   <div class="tools" id="tools">
+    <span class="lc" id="lc"></span>
     <div class="tabs" id="tabs"></div>
     <select class="sort" id="sort" aria-label="정렬"><option value="new">최신순</option><option value="low">낮은 가격순</option><option value="high">높은 가격순</option><option value="name">이름순</option></select>
   </div>
@@ -200,6 +214,8 @@ footer{padding:10px 0 34px;color:#6c6c72;font-size:12px;text-align:center}
 const SHOP_NAME = "하우스 샘플";
 const PRICE = 7000;
 const HOUSES = [
+{seller:"A",color:"#9fb7c4",id:"a-richman-manor",tag:"럭셔리",name:"분수 정원 부자 대저택",en:"Richman's Manor - House",stock:true,price:8000,
+  desc:"분수가 있는 넓은 정원 뒤로 웅장한 3층 저택이 자리한 고급 하우스예요.\n샹들리에 복도와 펫 목욕 공간, 꽃잎 띄운 욕조 욕실, 넓은 거실, 캐노피 침대가 있는 하얀 침실까지 갖췄어요.",list:["분수 정원과 3층 저택","샹들리에 복도와 그랜드 피아노","꽃잎 욕조 욕실","캐노피 침대 하얀 침실"],images:[1,2,3,4,5].map(i=>`images/a-richman-manor-${i}.jpg`)},
 {seller:"A",color:"#2f6f80",id:"a-gothic-rock",tag:"고딕",name:"바위산 고딕 대성당 저택",en:"Gothic Rock Mansion House",stock:true,price:6900,
   desc:"푸른 안개 낀 바위산 사이에 우뚝 선 거대한 고딕 대성당 저택이에요.\n뾰족한 첨탑과 스테인드글라스 창, 아치 발코니가 있고, 안쪽엔 청록색 샹들리에 아래 붉은 책장 서재가 있어요.",list:["뾰족한 첨탑과 십자가","스테인드글라스 창","아치 발코니 복도","샹들리에 서재와 책장"],images:[1,2,3].map(i=>`images/a-gothic-rock-${i}.jpg`)},
 {seller:"A",color:"#c9b98a",id:"a-godly-ancient",tag:"럭셔리",name:"하얀 아치 기둥 신전 하우스",en:"Godly Ancient House",stock:true,price:5800,
@@ -349,6 +365,7 @@ function drawList(){
  if(so==="low")list.sort((a,b)=>pr(a.h)-pr(b.h));
  if(so==="high")list.sort((a,b)=>pr(b.h)-pr(a.h));
  list.sort((a,b)=>has(b.h)-has(a.h));
+ $("#lc").textContent=`하우스 ${list.length}개`;
  $("#list").innerHTML=list.length?list.map(({h},k)=>`<button class="card${has(h)?"":" out"}" data-id="${esc(h.id)}">
   <div class="ph"><img src="${esc(h.images[0])}" alt="${esc(h.name)}" width="1080" height="608" ${k<4?'fetchpriority="high"':'loading="lazy"'} decoding="async"><span class="cnt">${pic}${h.images.length}</span></div>
   <div class="cb"><span class="nm">${esc(h.name)}</span>
