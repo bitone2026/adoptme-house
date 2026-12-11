@@ -42,12 +42,9 @@ header.sc{border-color:transparent}
 .hero{padding:22px 0 8px}
 .hero h1{margin:0;font-size:clamp(24px,4vw,34px);line-height:1.2}
 .hero p{margin:6px 0 0;color:var(--sub);font-size:14px}
-.facts{margin-top:16px;display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line);border-radius:14px;background:var(--c);overflow:hidden}
-.fact{display:flex;align-items:center;gap:10px;padding:12px 14px;font-size:13.5px;color:#d4d4d8}
-.fact+.fact{border-left:1px solid var(--line)}
-.fact svg{width:18px;height:18px;flex:none;fill:none;stroke:var(--sub);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
-.fact b{display:block;color:var(--ink);font-size:14px;font-weight:600}
-.fact span{color:var(--sub);font-size:12.5px}
+.facts{margin-top:12px;display:flex;flex-wrap:wrap;gap:6px 14px}
+.fact{display:inline-flex;align-items:center;gap:5px;font-size:13px;color:#c9c9ce}
+.fact svg{width:15px;height:15px;flex:none;fill:none;stroke:var(--sub);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 
 /* 탭 + 정렬 */
 .tools{position:sticky;top:56px;z-index:9;background:rgba(22,22,23,.94);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid transparent;transition:border-color .2s;display:flex;align-items:center;gap:10px;padding:12px 0}
@@ -89,7 +86,7 @@ header.sc{border-color:transparent}
  .tools{flex-wrap:wrap;gap:10px 8px}.lc{display:block;order:0;font-size:13px;color:var(--sub)}.sort{order:1;margin-left:auto}
  .tabs{order:2;flex:1 1 100%;display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:5px;margin-left:0;padding-left:0}
  .tab{height:34px;padding:0 4px;font-size:13.5px}.sort{height:32px;padding:0 26px 0 11px;font-size:13.5px;background-position:right 9px center}
- .facts{grid-template-columns:1fr}.fact+.fact{border-left:0;border-top:1px solid var(--line)}
+ .facts{gap:6px 12px}.fact{font-size:12.5px}
 }
 
 /* 상세 */
@@ -168,9 +165,9 @@ footer{padding:10px 0 34px;color:#6c6c72;font-size:12px;text-align:center}
     <h1>하우스 미리보기</h1>
     <p>여러 테마로 꾸며진 하우스를 구경하고, 마음에 드는 집을 골라보세요.</p>
     <div class="facts">
-      <div class="fact"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><div><b>20~30분 안에 전달</b><span>입금 확인 후 바로 준비해요</span></div></div>
-      <div class="fact"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg><div><b>중개 거래 가능</b><span>원하시면 중개로 진행해요</span></div></div>
-      <div class="fact"><svg viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg><div><b>링크로 바로 문의</b><span>집 상세에서 링크를 복사해 보내주세요</span></div></div>
+      <span class="fact"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>입금 후 20~30분 전달</span>
+      <span class="fact"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>중개 거래 가능</span>
+      <span class="fact"><svg viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>링크로 문의</span>
     </div>
   </section>
   <div class="tools" id="tools">
