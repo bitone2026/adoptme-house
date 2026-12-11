@@ -200,7 +200,9 @@ footer{padding:10px 0 34px;color:#6c6c72;font-size:12px;text-align:center}
 const SHOP_NAME = "하우스 샘플";
 const PRICE = 7000;
 const HOUSES = [
-{seller:"A",color:"#e79bb0",id:"a-pixel-block",tag:"파스텔",name:"분홍 픽셀 블록 하우스",en:"Minecraft House",stock:true,price:5800,
+{seller:"A",color:"#e8806a",id:"a-kirby-cloud",tag:"캐릭터",name:"별의 커비 노을 구름 하우스",en:"Kirby Cloud House",stock:true,price:6400,
+  desc:"노을 진 하늘 아래 별의 커비가 가득한 동화 같은 야외 하우스예요.\n무지개 아치, 컵케이크와 마카롱 장식, 알파벳 블록, 소용돌이 사탕 바닥으로 귀엽게 꾸몄어요.",list:["곳곳에 놓인 커비 인형","노을 하늘과 무지개 아치","컵케이크·마카롱 장식","알파벳 블록과 사탕 바닥"],images:[1,2,3,4,5].map(i=>`images/a-kirby-cloud-${i}.jpg`)},
+{seller:"A",color:"#e79bb0",id:"a-pixel-block",tag:"파스텔",name:"마인크래프트 분홍 픽셀 하우스",en:"Minecraft House",stock:true,price:5800,
   desc:"네모난 블록으로 만든 분홍빛 픽셀 감성 집이에요.\n구름이 그려진 하늘색 벽, 하트 장식, 원목 책장과 분홍 소파, 블록 인형들이 놓인 아늑한 방이 있어요.",list:["구름 그려진 하늘색 벽","픽셀 하트·꽃 장식","원목 책장과 분홍 소파","블록 인형과 펫 침대"],images:[1,2,3].map(i=>`images/a-pixel-block-${i}.jpg`)},
 {seller:"A",color:"#4a4650",id:"a-emo-gothic",tag:"고딕",name:"흑백 체크 고딕 원룸",en:"Mini Emo Gothic Black Gray White House",stock:true,price:5800,
   desc:"검정·회색·흰색으로만 맞춘 아담한 고딕 원룸이에요.\n샹들리에 아래 주방과 원형 창 식탁, 커튼 아치 안쪽 침대, 촛불을 켠 욕실까지 흑백 체크 러그로 통일했어요.",list:["샹들리에 달린 주방","원형 창 앞 작은 식탁","커튼 아치 침실","촛불 욕조와 둥근 거울"],images:[1,2,3].map(i=>`images/a-emo-gothic-${i}.jpg`)},
@@ -212,7 +214,7 @@ const HOUSES = [
   desc:"차분한 파스텔 톤으로 꾸민 인형과 구름이 가득한 집이에요.\n무지개 벽, 반짝이는 별, 와플 장식과 줄지어 놓인 펫 침대가 있어요.",list:["무지개·구름 벽 장식","커다란 곰·판다 인형","와플·마카롱 장식","줄지어 놓인 펫 침대"],images:[1,2,3,4,5].map(i=>`images/b-plush-cloud-${i}.jpg`)},
 {seller:"B",color:"#ee8fc0",id:"b-melody-rainbow",tag:"파스텔",name:"무지개 땡땡이 디저트 하우스",en:"Sweet Melody Rainbow Wonder | Gingerbread House",stock:true,price:6400,
   desc:"분홍 줄무늬와 알록달록한 땡땡이 벽으로 꾸민 달콤한 집이에요.\n무지개 기둥, 마카롱과 와플 쿠션, 도넛 장식과 꽃 모양 러그가 있어요.",list:["무지개 줄무늬 기둥","꽃 모양 러그 거실","마카롱·와플 쿠션","펫 밥그릇 진열대"],images:[1,2,3,4].map(i=>`images/b-melody-rainbow-${i}.jpg`)},
-{seller:"B",color:"#5cc0e0",id:"b-undersea-cartoon",tag:"바다",name:"해저 마을 만화 하우스",en:"SpongeBob Bikini Bottom House | Tiny Home House",stock:true,price:6000,
+{seller:"B",color:"#5cc0e0",id:"b-undersea-cartoon",tag:"바다",name:"스폰지밥 비키니 시티 하우스",en:"SpongeBob Bikini Bottom House | Tiny Home House",stock:true,price:6000,
   desc:"바닷속 만화 마을을 그대로 옮겨 놓은 듯한 하늘색 집이에요.\n꽃무늬 벽, 거품 장식, 햄버거 소품과 닻 무늬 문, 키 모양 테이블이 있어요.",list:["꽃무늬 벽과 거품 장식","캐릭터 러그 거실","닻 무늬 문","배 키 모양 테이블"],images:[1,2,3,4].map(i=>`images/b-undersea-cartoon-${i}.jpg`)},
 {seller:"B",color:"#a99ae0",id:"b-plush-dessert",tag:"몽환",name:"라벤더 고양이 디저트 하우스",en:"Cozy Kawaii Plush Dessert House | Haunted House",stock:true,price:7000,
   desc:"보랏빛 구름 장식 아래 고양이 인형과 케이크가 가득한 디저트 하우스예요.\n하트가 떠다니는 거실과 와플·컵케이크 진열대가 있어요.",list:["하트가 떠다니는 구름 거실","고양이 인형 장식","케이크·와플 진열대","줄지어 놓인 펫 밥그릇"],images:[1,2,3,4].map(i=>`images/b-plush-dessert-${i}.jpg`)},
