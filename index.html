@@ -115,48 +115,51 @@ header.sc{border-color:transparent}
 .tb[aria-current=true]{opacity:1;border-color:#fff}
 .tb img{width:100%;height:100%;object-fit:cover;display:block}
 .info{display:flex;flex-direction:column;min-height:0}
-.ih{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;padding:22px 22px 14px;border-bottom:1px solid var(--line)}
+.ih{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;padding:20px 20px 4px}
 .meta{display:block;font-size:12.5px;color:var(--sub);margin-bottom:4px}
 .ih h2{margin:0;font-size:23px;line-height:1.3}
 .x{flex:none;width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:none;display:grid;place-items:center;cursor:pointer;transition:background .15s,color .15s}
 .x:hover{background:#fff;color:#111}
-.more{flex:1;overflow:auto;min-height:0;padding:16px 22px;display:flex;flex-direction:column;gap:18px}
+.more{flex:1;overflow:auto;min-height:0;padding:10px 20px 16px}
 .sec h3{margin:0 0 8px;font-size:12.5px;font-weight:400;color:var(--sub);-webkit-text-stroke:0;letter-spacing:.02em}
 .desc{margin:0;color:#e4e4e7;font-size:14.5px;line-height:1.7;white-space:pre-line}
+.inc[hidden]{display:none!important}
 .inc{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:6px}
 .inc li{display:flex;align-items:center;gap:8px;font-size:13.5px;color:#e4e4e7;background:var(--c2);padding:10px 12px;border-radius:12px;line-height:1.35}
 .inc li svg{width:15px;height:15px;color:#7fe0a8;flex:none}
-.buy{flex:none;padding:14px 22px 18px;border-top:1px solid var(--line);background:var(--c);display:flex;flex-direction:column;gap:10px}
-.prow{display:flex;align-items:flex-end;justify-content:space-between;gap:10px}
+.buy{flex:none;padding:14px 20px 16px;border-top:1px solid var(--line);background:var(--c);display:flex;flex-direction:column;gap:8px}
+.prow{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.pv{display:flex;align-items:center;gap:8px}
 .buy small{display:block;font-size:12px;color:var(--sub);line-height:1.3}
-.buy b{font-size:26px;line-height:1.2}
-.buy .st{font-size:13px;padding:6px 12px;border-radius:999px;background:var(--c2);margin-bottom:3px}
-.share{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;height:48px;border-radius:14px;border:0;background:#fff;color:#111;font-size:15px;cursor:pointer;transition:opacity .15s,background .2s}
-.share svg{width:18px;height:18px}
+.buy b{font-size:22px;line-height:1.2}
+.buy .st{font-size:12px;padding:3px 9px;border-radius:999px;background:var(--c2)}
+.share{flex:none;display:inline-flex;align-items:center;justify-content:center;gap:6px;height:36px;padding:0 14px;border-radius:999px;border:0;background:#fff;color:#111;font-size:13.5px;cursor:pointer;transition:opacity .15s,background .2s}
+.share svg{width:15px;height:15px}
 .share:active{opacity:.75}
 .share.done{background:#7fe0a8}
-.shint{margin:0;font-size:12px;color:var(--sub);text-align:center}
+.shint{margin:0;font-size:12px;color:var(--sub)}
 .toast{position:fixed;left:50%;top:calc(16px + env(safe-area-inset-top));translate:-50% -20px;z-index:40;background:#fff;color:#111;font-size:14px;padding:10px 16px;border-radius:999px;opacity:0;pointer-events:none;transition:opacity .2s,translate .2s;white-space:nowrap}
 .toast.on{opacity:1;translate:-50% 0}
 @media (max-width:760px){
- .ov{padding:0;align-items:flex-end}
- .box{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr);width:100%;max-height:100dvh;border-radius:18px 18px 0 0;border-width:1px 0 0;transform:translateY(40px)}
+ .ov{padding:16px}
+ .box{display:flex;flex-direction:column;width:100%;max-width:440px;max-height:calc(100dvh - 32px);border-radius:18px}
+ .grab{display:none}
  .thumbs{display:none}
- .nav{width:34px;height:34px}
- .box{display:flex;flex-direction:column;touch-action:pan-y}
- .grab{display:block;order:-1;width:38px;height:4px;border-radius:9px;background:#4a4a4f;margin:8px auto 0;flex:none}
+ .nav{width:32px;height:32px}
  .info{display:contents}
- .ih{order:0;padding:12px 16px 12px;flex:none}
- .ih h2{font-size:20px}
- .x{width:34px;height:34px}
+ .ih{order:0;padding:14px 14px 10px;flex:none}
+ .ih h2{font-size:18px}
+ .meta{font-size:12px;margin-bottom:2px}
+ .x{width:32px;height:32px}
  .media{order:1;flex:none}
- .more{order:2;flex:1;padding:14px 16px;gap:16px}
- .desc{font-size:14px;line-height:1.65}
- .inc li{font-size:13px;padding:9px 10px}
- .buy{order:3;padding:12px 16px calc(12px + env(safe-area-inset-bottom));gap:8px}
- .buy b{font-size:22px}
- .share{height:46px}
+ .more{order:2;flex:1;padding:12px 14px}
+ .desc{font-size:13.5px;line-height:1.65}
+ .buy{order:3;padding:12px 14px 14px;gap:6px}
+ .buy b{font-size:19px}
+ .share{height:34px;padding:0 13px;font-size:13px}
+ .shint{font-size:11.5px}
 }
+
 
 .grab{display:none}
 .totop{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:15;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--c);display:grid;place-items:center;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .2s}
@@ -196,12 +199,12 @@ footer{padding:10px 0 34px;color:#6c6c72;font-size:12px;text-align:center}
       <div class="ih"><div><span class="meta" id="dMeta"></span><h2 id="dName"></h2></div>
         <button class="x" id="close" aria-label="닫기"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
       <div class="more">
-        <section class="sec"><h3>집 소개</h3><p class="desc" id="dDesc"></p></section>
-        <section class="sec"><h3>이런 게 있어요</h3><ul class="inc" id="dList"></ul></section>
+        <p class="desc" id="dDesc"></p>
+        <ul class="inc" id="dList" hidden></ul>
       </div>
       <div class="buy">
-        <div class="prow"><div><small>가격</small><b id="dPrice"></b></div><span class="st" id="dStock"></span></div>
-        <button class="share" id="share" type="button"><svg class="i" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg><span>링크 복사</span></button>
+        <div class="prow"><div class="pv"><b id="dPrice"></b><span class="st" id="dStock"></span></div>
+        <button class="share" id="share" type="button"><svg class="i" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg><span>링크 복사</span></button></div>
         <p class="shint">복사한 링크를 문의할 때 같이 보내 주세요</p>
       </div>
     </div>
