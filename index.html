@@ -240,6 +240,12 @@ footer{padding:12px 0 36px;color:var(--faint);font-size:12px;text-align:center}
 const SHOP_NAME = "하우스 샘플";
 const PRICE = 7000;
 const HOUSES = [
+{seller:"A",color:"#2a3f8a",id:"a-witch-haunted",tag:"고딕",name:"달밤 숲속 마녀의 유령 저택",en:"🧙🏻‍♀️ Gothic Witch Haunted Mansion - House",stock:true,usd:2.75,price:8600,
+  desc:"푸른 달빛이 비치는 숲속, 철문 너머에 우뚝 선 마녀의 고딕 저택이에요.\n긴 커튼과 아치 창이 이어진 넓은 실내에 체크무늬 바닥과 화분, 촛불이 켜진 마법 책상, 하얀 유령 인형, 검은 샹들리에가 걸린 2층 난간 홀이 있어요.",list:["달빛 숲속 고딕 저택","촛불 켠 마법 책상","하얀 유령 인형","샹들리에 2층 난간 홀"],images:[1,2,3,4,5].map(i=>`images/a-witch-haunted-${i}.jpg`)},
+{seller:"A",color:"#b08a78",id:"a-pudding-pup",tag:"겨울",name:"크리스마스 푸딩 강아지 마을",en:"Christmas Pudding Pup Village 🍪 | Cozy Winter House + Grinding Area | Family Home [111]",stock:true,usd:2.5,price:8300,
+  desc:"쿠키와 푸딩으로 지은 듯한 달콤한 크리스마스 겨울 마을이에요.\n전구가 반짝이는 둥근 푸딩 집과 생강쿠키 성, 선물 상자와 지팡이 사탕, \"Welcome\" 간판 가게가 모여 있고, 펫을 키울 수 있는 공간도 있어요.",list:["전구 두른 푸딩 집","생강쿠키 성과 탑","선물 상자와 지팡이 사탕","Welcome 간판 가게"],images:[1,2,3,4].map(i=>`images/a-pudding-pup-${i}.jpg`)},
+{seller:"A",color:"#2a3f9a",id:"a-xmas-express",tag:"겨울",name:"크리스마스 기차 눈꽃 마을",en:"🚂 Christmas Express Winter Village 🎄 | MASSIVE Snowy Christmas Town, Holiday Train, Church, Cozy Cabins & Magical Winter Wonderland ❄️ |Tiny House [113]",stock:true,usd:3.7,price:10100,
+  desc:"눈 내리는 밤, 크리스마스 기차가 달리는 거대한 겨울 마을이에요.\n리본 달린 가로등과 트리, 전구 줄이 이어진 길을 따라 통나무 오두막과 종탑 교회, 언덕 위 집들, 지팡이 사탕 장식과 얼어붙은 연못이 펼쳐져요.",list:["달리는 크리스마스 기차","종탑 교회와 통나무 오두막","리본 가로등과 트리","얼어붙은 연못"],images:[1,2,3,4,5].map(i=>`images/a-xmas-express-${i}.jpg`)},
 {seller:"B",color:"#4a3f5a",id:"b-blackwood",tag:"고딕",name:"비밀의 검은 숲 고딕 저택",en:"The Secret Blackwood | Gothic Manor & Grove | Tiny Home House",stock:true,usd:1.7,price:7100,
   desc:"짙은 숲으로 둘러싸인 비밀스러운 고딕 저택과 정원이에요.\n촛불 샹들리에 아래 피아노와 주방이 있는 거실, 책장과 벽난로 서재, 난간 위 캐노피 침대가 놓인 침실, 마당엔 연못과 모닥불, 빛나는 포털이 있어요.",list:["숲속 고딕 저택 외관","샹들리에와 피아노 거실","난간 위 캐노피 침실","연못과 모닥불 정원"],images:[1,2,3,4,5].map(i=>`images/b-blackwood-${i}.jpg`)},
 {seller:"B",color:"#c9a0c0",id:"b-rose-garden",tag:"자연",name:"장미 덩굴 숲속 코티지",en:"[Cute-Nature]💐Rose Garden Cottage | Cozy Furnished | Tiny Home House",stock:true,usd:1.85,price:7300,
@@ -458,7 +464,7 @@ $("#shopName").textContent=SHOP_NAME;
 $("#home").addEventListener("click",e=>{e.preventDefault();if(location.hash)history.replaceState(null,"",location.pathname+location.search);scrollTo({top:0,behavior:RM?"auto":"smooth"})});
 
 /* 탭 */
-const BANDS=[["전체",()=>true],["6천원대",p=>p<7000],["7천원대",p=>p>=7000&&p<8000],["8천원~",p=>p>=8000]].filter(([n,f],i)=>!i||LIST.some(h=>f(pr(h))));
+const BANDS=[["전체",()=>true],["6천원대",p=>p<7000],["7천원대",p=>p>=7000&&p<8000],["8천원대",p=>p>=8000&&p<9000],["9천원~",p=>p>=9000]].filter(([n,f],i)=>!i||LIST.some(h=>f(pr(h))));
 let cur="전체";
 $("#tabs").innerHTML=BANDS.map(([t])=>`<button class="tab" aria-pressed="${t===cur}" data-t="${esc(t)}">${esc(t)}</button>`).join("");
 
