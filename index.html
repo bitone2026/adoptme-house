@@ -196,7 +196,7 @@ footer{padding:12px 0 36px;color:var(--faint);font-size:12px;text-align:center}
     <p>여러 테마로 꾸며진 하우스를 구경하고, 마음에 드는 집을 골라보세요.</p>
   </section>
   <div class="sh all"><h2><span id="lt">전체 하우스</span> <span class="lc" id="lc"></span></h2>
-    <select class="sort" id="sort" aria-label="정렬"><option value="new">최신순</option><option value="low">낮은 가격순</option><option value="high">높은 가격순</option><option value="name">이름순</option></select>
+    <select class="sort" id="sort" aria-label="정렬"><option value="rand">랜덤순</option><option value="new">최신순</option><option value="low">낮은 가격순</option><option value="high">높은 가격순</option><option value="name">이름순</option></select>
   </div>
   <div class="tools" id="tools">
     <div class="tabs" id="tabs"></div>
@@ -483,6 +483,9 @@ function toggleW(id){const on=!isW(id);WISH=on?[id,...WISH]:WISH.filter(x=>x!==i
  showToast(on?"찜 목록에 담았어요":"찜 목록에서 뺐어요");
  if(wishMode&&!on)redraw()}
 
+/* 새로고침할 때마다 섞이는 순서 */
+const RAND=new Map();{const a=LIST.map(h=>h.id);for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}a.forEach((id,i)=>RAND.set(id,i))}
+
 /* 카드 */
 function redraw(){const g=$("#list");if(RM)return drawList();g.classList.add("fade");setTimeout(()=>{drawList();g.classList.remove("fade")},180)}
 function drawList(){
@@ -490,6 +493,7 @@ function drawList(){
  if(wishMode&&$("#sort").value==="new")list.sort((a,b)=>WISH.indexOf(a.h.id)-WISH.indexOf(b.h.id));
  $("#lt").textContent=wishMode?"찜한 집":"전체 하우스";
  const so=$("#sort").value;
+ if(so==="rand")list.sort((a,b)=>RAND.get(a.h.id)-RAND.get(b.h.id));
  if(so==="name")list.sort((a,b)=>a.h.name.localeCompare(b.h.name,"ko"));
  if(so==="low")list.sort((a,b)=>pr(a.h)-pr(b.h));
  if(so==="high")list.sort((a,b)=>pr(b.h)-pr(a.h));
