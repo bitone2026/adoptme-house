@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#161617">
+<meta name="theme-color" content="#0c0c0e">
 <title>입양하세요 하우스 미리보기</title>
 <meta name="description" content="여러 테마로 꾸며진 입양하세요 하우스를 사진으로 미리 구경해 보세요.">
 <meta property="og:type" content="website">
@@ -16,166 +16,173 @@
 <meta property="og:image:height" content="608">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23fff'/%3E%3Ctext x='16' y='22' font-size='16' text-anchor='middle' fill='%23111' font-family='sans-serif' font-weight='700'%3EH%3C/text%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
-:root{color-scheme:dark;--bg:#161617;--c:#1f1f21;--c2:#28282b;--line:#313134;--ink:#f4f4f5;--sub:#9a9aa0;--e:cubic-bezier(.2,.8,.2,1)}
+:root{color-scheme:dark;--bg:#0c0c0e;--c:#151518;--c2:#1d1d21;--line:#232328;--line2:#33333a;--ink:#f4f4f6;--sub:#8b8b94;--faint:#5c5c64;--heart:#ff5a76;--ok:#5ed39a;--e:cubic-bezier(.2,.8,.2,1)}
 *{box-sizing:border-box;min-width:0}
 html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 "Gowun Dodum",system-ui,sans-serif;word-break:keep-all;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
-button,select{font:inherit;color:inherit}
-b,strong,h1,h2{font-weight:400;-webkit-text-stroke:.3px currentColor}
-svg.i{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
-.wrap{max-width:1120px;margin:0 auto;padding-inline:max(20px,env(safe-area-inset-left))}
-:focus-visible{outline:2px solid #fff;outline-offset:2px}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 Pretendard,-apple-system,BlinkMacSystemFont,system-ui,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;letter-spacing:-.012em;word-break:keep-all;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
+button,select{font:inherit;color:inherit;letter-spacing:inherit}
+h1,h2,h3,b{font-weight:700}
+svg.i{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.wrap{max-width:1160px;margin:0 auto;padding-inline:max(24px,env(safe-area-inset-left))}
+:focus-visible{outline:2px solid #fff;outline-offset:2px;border-radius:8px}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 
 /* 상단 */
-header{position:sticky;top:0;z-index:10;background:rgba(22,22,23,.88);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid transparent;transition:border-color .2s}
-header.sc{border-color:transparent}
-.tools.sc{border-color:var(--line)}
-.tools{margin-inline:calc(-1 * max(20px,env(safe-area-inset-left)));padding-inline:max(20px,env(safe-area-inset-left))!important}
-.top{height:56px;display:flex;align-items:center;justify-content:space-between}
-.logo{display:inline-flex;align-items:center;gap:8px;font-size:18px;-webkit-text-stroke:.3px currentColor;color:inherit;text-decoration:none}
-.logo svg{width:22px;height:22px;stroke-width:1.8}
-.count{font-size:13px;color:var(--sub)}
-.hero{padding:22px 0 4px}
-.hero h1{margin:0;font-size:clamp(24px,4vw,34px);line-height:1.2}
-.hero p{margin:6px 0 0;color:var(--sub);font-size:14px}
-.facts{margin-top:12px;display:flex;flex-wrap:wrap;gap:6px 14px}
-.fact{display:inline-flex;align-items:center;gap:5px;font-size:13px;color:#c9c9ce}
-.fact svg{width:15px;height:15px;flex:none;fill:none;stroke:var(--sub);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+header{position:sticky;top:0;z-index:10;background:rgba(12,12,14,.82);-webkit-backdrop-filter:saturate(1.4) blur(14px);backdrop-filter:saturate(1.4) blur(14px);border-bottom:1px solid transparent;transition:border-color .2s}
+header.sc{border-color:var(--line)}
+.top{height:60px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.logo{font-size:17px;font-weight:700;letter-spacing:-.02em;color:inherit;text-decoration:none}
+.wbtn{display:inline-flex;align-items:center;gap:7px;height:38px;padding:0 14px 0 12px;border-radius:999px;border:1px solid var(--line2);background:none;font-size:14px;font-weight:600;cursor:pointer;transition:background .15s,border-color .15s,color .15s}
+.wbtn svg{width:17px;height:17px}
+.wbtn .n{min-width:20px;height:20px;padding:0 6px;border-radius:999px;background:var(--c2);color:var(--sub);font-size:12px;line-height:20px;text-align:center;font-weight:600}
+.wbtn.has .n{background:var(--heart);color:#fff}
+.wbtn[aria-pressed=true]{background:#fff;border-color:#fff;color:#111}
+.wbtn[aria-pressed=true] svg{fill:var(--heart);stroke:var(--heart)}
 
-/* 섹션 */
-.sh{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 10px}
-.sh h2{margin:0;font-size:18px;display:flex;align-items:baseline;gap:6px}
-.lc{font-size:14px;color:var(--sub);-webkit-text-stroke:0}
-.sh.all{margin:22px 0 0}
-/* 탭 + 정렬 */
-.tools{position:sticky;top:56px;z-index:9;background:rgba(22,22,23,.94);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid transparent;transition:border-color .2s;display:flex;align-items:center;gap:10px;padding:12px 0}
-.tabs{flex:1;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin-left:-2px;padding-left:2px}
+.hero{padding:40px 0 8px}
+.eyebrow{display:block;font-size:12px;font-weight:600;letter-spacing:.14em;color:var(--sub);text-transform:uppercase}
+.hero h1{margin:10px 0 0;font-size:clamp(28px,4.6vw,44px);line-height:1.15;letter-spacing:-.035em;font-weight:800}
+.hero p{margin:10px 0 0;color:var(--sub);font-size:15px}
+
+/* 목록 머리 */
+.sh{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin:32px 0 0}
+.sh h2{margin:0;font-size:20px;letter-spacing:-.025em;display:flex;align-items:baseline;gap:8px}
+.lc{font-size:15px;font-weight:500;color:var(--sub)}
+.sort{flex:none;height:36px;border-radius:999px;border:1px solid var(--line2);background:var(--bg);color:var(--ink);padding:0 32px 0 14px;font-size:14px;font-weight:500;cursor:pointer;-webkit-appearance:none;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%238b8b94' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center}
+.tools{position:sticky;top:60px;z-index:9;background:rgba(12,12,14,.92);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid transparent;transition:border-color .2s;padding:14px 0;margin-inline:calc(-1 * max(24px,env(safe-area-inset-left)));padding-inline:max(24px,env(safe-area-inset-left))}
+.tools.sc{border-color:var(--line)}
+.tabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
 .tabs::-webkit-scrollbar{display:none}
-.tab{flex:none;height:34px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:none;color:var(--sub);font-size:14px;cursor:pointer;transition:background .15s,color .15s,border-color .15s}
+.tab{flex:none;height:36px;padding:0 16px;border-radius:999px;border:1px solid var(--line2);background:none;color:var(--sub);font-size:14px;font-weight:500;cursor:pointer;transition:background .15s,color .15s,border-color .15s}
 .tab:hover{color:var(--ink)}
-.tab[aria-pressed=true]{background:#fff;border-color:#fff;color:#111}
-.sort{flex:none;height:34px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:0 30px 0 14px;font-size:14px;cursor:pointer;-webkit-appearance:none;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23a1a1a6' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 11px center}
+.tab[aria-pressed=true]{background:#fff;border-color:#fff;color:#111;font-weight:600}
 
 /* 카드 */
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:18px;padding:4px 0 60px}
-.card{display:flex;flex-direction:column;text-align:left;padding:0;border:1px solid var(--line);border-radius:16px;background:var(--c);overflow:hidden;cursor:pointer;transition:border-color .2s,transform .2s var(--e)}
-.card:active{transform:scale(.98)}
-@media (hover:hover){.card:hover{border-color:#5a5a5f;transform:translateY(-3px)}.card:hover .ph img{transform:scale(1.04)}}
-.ph{position:relative;aspect-ratio:16/10;background:var(--c2);overflow:hidden}
-.ph img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s var(--e),opacity .4s;opacity:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(232px,1fr));gap:28px 20px;padding:6px 0 72px}
+.card{position:relative;display:flex;flex-direction:column;cursor:pointer;border-radius:18px;outline-offset:4px}
+.ph{position:relative;aspect-ratio:16/10;border-radius:16px;overflow:hidden;background:var(--c2)}
+.ph img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s var(--e),opacity .4s;opacity:0}
 .ph img.ld{opacity:1}
-.cnt{position:absolute;right:8px;bottom:8px;display:flex;align-items:center;gap:4px;background:rgba(0,0,0,.55);color:#fff;font-size:11.5px;padding:2px 8px;border-radius:999px}
+@media (hover:hover){.card:hover .ph img{transform:scale(1.045)}}
+.card:active .ph{transform:scale(.985);transition:transform .15s}
+.cnt{position:absolute;left:10px;bottom:10px;display:flex;align-items:center;gap:4px;background:rgba(0,0,0,.5);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);color:#fff;font-size:11.5px;font-weight:600;padding:3px 8px;border-radius:999px}
 .cnt svg{width:12px;height:12px}
-.cb{padding:12px 14px 14px;display:flex;flex-direction:column;gap:2px;flex:1}
-.tg{font-size:12px;color:var(--sub)}
-.nm{font-size:16.5px;line-height:1.35;-webkit-text-stroke:.3px currentColor;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.row{margin-top:auto;padding-top:10px;display:flex;align-items:center;justify-content:space-between;gap:6px}
-.pr{font-size:17px;-webkit-text-stroke:.3px currentColor}
-.st{display:inline-flex;align-items:center;gap:5px;font-size:12px;color:#cfcfd3}
-.st i{width:6px;height:6px;border-radius:50%;background:#7fe0a8}
-.st.none{color:var(--sub)}.st.none i{background:#666}
-.card.out .ph img{filter:grayscale(.8)}
-.empty{grid-column:1/-1;color:var(--sub);padding:40px 0;text-align:center}
+.heart{position:absolute;top:8px;right:8px;width:36px;height:36px;border-radius:50%;border:0;background:rgba(0,0,0,.38);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);color:#fff;display:grid;place-items:center;cursor:pointer;transition:transform .15s,background .15s}
+.heart svg{width:18px;height:18px;stroke-width:2}
+.heart:active{transform:scale(.88)}
+.heart[aria-pressed=true]{background:rgba(255,255,255,.95);color:var(--heart)}
+.heart[aria-pressed=true] svg{fill:currentColor}
+.cb{padding:12px 2px 0;display:flex;flex-direction:column;gap:3px}
+.tg{font-size:12.5px;color:var(--sub);font-weight:500}
+.nm{font-size:16px;line-height:1.4;font-weight:600;letter-spacing:-.02em;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.row{margin-top:6px;display:flex;align-items:center;gap:8px}
+.pr{font-size:17px;font-weight:700;letter-spacing:-.02em}
+.st{display:inline-flex;align-items:center;gap:5px;font-size:12px;color:var(--sub);font-weight:500}
+.st i{width:6px;height:6px;border-radius:50%;background:var(--ok)}
+.st.none i{background:var(--faint)}
+.card.out .ph img{filter:grayscale(.85)}
+.empty{grid-column:1/-1;color:var(--sub);padding:64px 0;text-align:center;font-size:15px}
+.empty svg{display:block;margin:0 auto 12px;width:28px;height:28px;color:var(--faint)}
 @media (max-width:600px){
- .wrap{padding-inline:14px}
- .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
- .card{border-radius:14px}
- .cb{padding:9px 10px 11px}
- .tg{font-size:11.5px}.nm{font-size:15px;min-height:2.7em}.pr{font-size:15px}.row{padding-top:6px}.st{font-size:11px}
- .tools{padding:10px 0}
- .sh h2{font-size:17px}.sh.all{margin-top:18px}
- .tabs{flex:1 1 100%;display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:5px;margin-left:0;padding-left:0}
- .tab{height:34px;padding:0 4px;font-size:13.5px}.sort{height:32px;padding:0 26px 0 11px;font-size:13.5px;background-position:right 9px center}
- .facts{gap:6px 12px}.fact{font-size:12.5px}
+ .wrap{padding-inline:16px}
+ .tools{margin-inline:-16px;padding:12px 16px}
+ .hero{padding:28px 0 4px}.hero p{font-size:14px}
+ .sh{margin-top:24px}.sh h2{font-size:18px}.lc{font-size:14px}
+ .sort{height:34px;font-size:13.5px;padding:0 28px 0 12px;background-position:right 10px center}
+ .tabs{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:6px}
+ .tab{height:34px;padding:0 6px;font-size:13.5px}
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 12px}
+ .ph{border-radius:14px}
+ .heart{width:32px;height:32px;top:6px;right:6px}.heart svg{width:16px;height:16px}
+ .cnt{left:8px;bottom:8px;font-size:11px}
+ .cb{padding-top:9px}
+ .tg{font-size:11.5px}.nm{font-size:14.5px;min-height:2.8em}.pr{font-size:15.5px}.st{font-size:11px}
+ .wbtn{height:36px;font-size:13.5px}
 }
 
 /* 상세 */
-.ov{position:fixed;inset:0;z-index:30;display:flex;align-items:center;justify-content:center;padding:24px;background:rgba(0,0,0,0);visibility:hidden;transition:background .25s,visibility 0s .3s}
-.ov.on{visibility:visible;background:rgba(0,0,0,.65);transition:background .25s}
-.box{position:relative;width:min(980px,100%);max-height:calc(100dvh - 48px);background:var(--c);border:1px solid var(--line);border-radius:20px;overflow:hidden;display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);opacity:0;transform:translateY(16px);transition:opacity .25s,transform .35s var(--e)}
+.ov{position:fixed;inset:0;z-index:30;display:flex;align-items:center;justify-content:center;padding:28px;background:rgba(0,0,0,0);visibility:hidden;transition:background .25s,visibility 0s .3s}
+.ov.on{visibility:visible;background:rgba(0,0,0,.7);transition:background .25s}
+.box{position:relative;width:min(1000px,100%);max-height:calc(100dvh - 56px);background:var(--c);border:1px solid var(--line);border-radius:24px;overflow:hidden;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);opacity:0;transform:translateY(16px) scale(.985);transition:opacity .25s,transform .35s var(--e)}
 .ov.on .box{opacity:1;transform:none}
-.media{background:#111;display:flex;flex-direction:column;min-height:0}
+.media{background:#0a0a0b;display:flex;flex-direction:column;min-height:0}
 .stage{position:relative;background:var(--c2)}
 .track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
 .track::-webkit-scrollbar{display:none}
 .slide{flex:0 0 100%;scroll-snap-align:start;aspect-ratio:16/9;background:var(--c2)}
 .slide img{width:100%;height:100%;object-fit:cover;display:block}
-.nav{position:absolute;top:50%;translate:0 -50%;width:38px;height:38px;border-radius:50%;border:0;background:rgba(255,255,255,.92);color:#111;display:grid;place-items:center;cursor:pointer;transition:opacity .2s}
-.nav.p{left:10px}.nav.n{right:10px}
+.nav{position:absolute;top:50%;translate:0 -50%;width:38px;height:38px;border-radius:50%;border:0;background:rgba(255,255,255,.94);color:#111;display:grid;place-items:center;cursor:pointer;transition:opacity .2s}
+.nav.p{left:12px}.nav.n{right:12px}
 .nav[hidden]{display:grid;opacity:0;pointer-events:none}
-.pos{position:absolute;right:10px;bottom:10px;background:rgba(0,0,0,.55);color:#fff;font-size:12px;padding:2px 9px;border-radius:999px}
-.thumbs{display:flex;gap:6px;padding:8px;overflow-x:auto;scrollbar-width:none}
+.pos{position:absolute;right:12px;bottom:12px;background:rgba(0,0,0,.55);color:#fff;font-size:12px;font-weight:600;padding:3px 10px;border-radius:999px}
+.thumbs{display:flex;gap:8px;padding:10px;overflow-x:auto;scrollbar-width:none}
 .thumbs::-webkit-scrollbar{display:none}
-.tb{flex:0 0 calc(20% - 5px);aspect-ratio:16/10;padding:0;border:2px solid transparent;border-radius:8px;overflow:hidden;background:var(--c2);cursor:pointer;opacity:.5;transition:opacity .2s,border-color .2s}
+.tb{flex:0 0 calc(20% - 7px);aspect-ratio:16/10;padding:0;border:2px solid transparent;border-radius:10px;overflow:hidden;background:var(--c2);cursor:pointer;opacity:.45;transition:opacity .2s,border-color .2s}
 .tb[aria-current=true]{opacity:1;border-color:#fff}
 .tb img{width:100%;height:100%;object-fit:cover;display:block}
 .info{display:flex;flex-direction:column;min-height:0}
-.ih{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;padding:20px 20px 4px}
-.meta{display:block;font-size:12.5px;color:var(--sub);margin-bottom:4px}
-.ih h2{margin:0;font-size:23px;line-height:1.3}
-.x{flex:none;width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:none;display:grid;place-items:center;cursor:pointer;transition:background .15s,color .15s}
+.ih{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:24px 24px 4px}
+.meta{display:block;font-size:12.5px;color:var(--sub);font-weight:500;margin-bottom:6px}
+.ih h2{margin:0;font-size:24px;line-height:1.3;letter-spacing:-.03em}
+.x{flex:none;width:36px;height:36px;border-radius:50%;border:1px solid var(--line2);background:none;display:grid;place-items:center;cursor:pointer;transition:background .15s,color .15s}
 .x:hover{background:#fff;color:#111}
-.more{flex:1;overflow:auto;min-height:0;padding:10px 20px 16px}
-.sec h3{margin:0 0 8px;font-size:12.5px;font-weight:400;color:var(--sub);-webkit-text-stroke:0;letter-spacing:.02em}
-.desc{margin:0;color:#e4e4e7;font-size:14.5px;line-height:1.7;white-space:pre-line}
-.inc[hidden]{display:none!important}
-.inc{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:6px}
-.inc li{display:flex;align-items:center;gap:8px;font-size:13.5px;color:#e4e4e7;background:var(--c2);padding:10px 12px;border-radius:12px;line-height:1.35}
-.inc li svg{width:15px;height:15px;color:#7fe0a8;flex:none}
-.buy{flex:none;padding:14px 20px 16px;border-top:1px solid var(--line);background:var(--c);display:flex;flex-direction:column;gap:8px}
+.more{flex:1;overflow:auto;min-height:0;padding:12px 24px 20px}
+.desc{margin:0;color:#d6d6db;font-size:14.5px;line-height:1.75;white-space:pre-line}
+.inc{display:none!important}
+.buy{flex:none;padding:16px 24px 20px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:10px}
 .prow{display:flex;align-items:center;justify-content:space-between;gap:10px}
-.pv{display:flex;align-items:center;gap:8px}
-.buy small{display:block;font-size:12px;color:var(--sub);line-height:1.3}
-.buy b{font-size:22px;line-height:1.2}
+.pv{display:flex;align-items:center;gap:10px}
+.buy b{font-size:24px;line-height:1.2;letter-spacing:-.03em}
 .buy .st{font-size:12px;padding:3px 9px;border-radius:999px;background:var(--c2)}
-.share{flex:none;display:inline-flex;align-items:center;justify-content:center;gap:6px;height:36px;padding:0 14px;border-radius:999px;border:0;background:#fff;color:#111;font-size:13.5px;cursor:pointer;transition:opacity .15s,background .2s}
+.acts{display:flex;align-items:center;gap:8px}
+.dheart{width:38px;height:38px;border-radius:50%;border:1px solid var(--line2);background:none;display:grid;place-items:center;cursor:pointer;color:var(--ink);transition:background .15s,color .15s,border-color .15s}
+.dheart svg{width:18px;height:18px}
+.dheart[aria-pressed=true]{color:var(--heart);border-color:var(--heart)}
+.dheart[aria-pressed=true] svg{fill:currentColor}
+.share{flex:none;display:inline-flex;align-items:center;gap:6px;height:38px;padding:0 15px;border-radius:999px;border:0;background:#fff;color:#111;font-size:13.5px;font-weight:600;cursor:pointer;transition:opacity .15s,background .2s}
 .share svg{width:15px;height:15px}
 .share:active{opacity:.75}
-.share.done{background:#7fe0a8}
-.shint{margin:0;font-size:12px;color:var(--sub)}
-.toast{position:fixed;left:50%;top:calc(16px + env(safe-area-inset-top));translate:-50% -20px;z-index:40;background:#fff;color:#111;font-size:14px;padding:10px 16px;border-radius:999px;opacity:0;pointer-events:none;transition:opacity .2s,translate .2s;white-space:nowrap}
+.share.done{background:var(--ok)}
+.shint{margin:0;font-size:12px;color:var(--faint)}
+.toast{position:fixed;left:50%;top:calc(16px + env(safe-area-inset-top));translate:-50% -20px;z-index:40;background:#fff;color:#111;font-size:14px;font-weight:500;padding:10px 18px;border-radius:999px;opacity:0;pointer-events:none;transition:opacity .2s,translate .2s;white-space:nowrap}
 .toast.on{opacity:1;translate:-50% 0}
 @media (max-width:760px){
- .ov{padding:16px}
- .box{display:flex;flex-direction:column;width:100%;max-width:440px;max-height:calc(100dvh - 32px);border-radius:18px}
- .grab{display:none}
+ .ov{padding:14px}
+ .box{display:flex;flex-direction:column;width:100%;max-width:440px;max-height:calc(100dvh - 28px);border-radius:20px}
  .thumbs{display:none}
  .nav{width:32px;height:32px}
  .info{display:contents}
- .ih{order:0;padding:14px 14px 10px;flex:none}
+ .ih{order:0;padding:16px 16px 12px;flex:none}
  .ih h2{font-size:18px}
- .meta{font-size:12px;margin-bottom:2px}
+ .meta{font-size:12px;margin-bottom:3px}
  .x{width:32px;height:32px}
  .media{order:1;flex:none}
- .more{order:2;flex:1;padding:12px 14px}
- .desc{font-size:13.5px;line-height:1.65}
- .buy{order:3;padding:12px 14px 14px;gap:6px}
+ .more{order:2;flex:1;padding:14px 16px}
+ .desc{font-size:13.5px;line-height:1.7}
+ .buy{order:3;padding:12px 16px 14px;gap:6px}
  .buy b{font-size:19px}
+ .dheart{width:34px;height:34px}.dheart svg{width:16px;height:16px}
  .share{height:34px;padding:0 13px;font-size:13px}
  .shint{font-size:11.5px}
 }
-
-
 .grab{display:none}
-.totop{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:15;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--c);display:grid;place-items:center;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .2s}
+.totop{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:15;width:44px;height:44px;border-radius:50%;border:1px solid var(--line2);background:var(--c);display:grid;place-items:center;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .2s}
 .totop.on{opacity:1;pointer-events:auto}
-footer{padding:10px 0 34px;color:#6c6c72;font-size:12px;text-align:center}
+footer{padding:12px 0 36px;color:var(--faint);font-size:12px;text-align:center}
 </style>
 </head>
 <body>
-<header id="hdr"><div class="wrap top"><a class="logo" href="#" id="home"><span id="shopName"></span></a></div></header>
+<header id="hdr"><div class="wrap top"><a class="logo" href="#" id="home"><span id="shopName"></span></a><button class="wbtn" id="wishBtn" type="button" aria-pressed="false"><svg class="i" viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg><span>찜</span><span class="n" id="wishN">0</span></button></div></header>
 
 <main class="wrap">
   <section class="hero">
+    <span class="eyebrow">Adopt Me House</span>
     <h1>하우스 미리보기</h1>
     <p>여러 테마로 꾸며진 하우스를 구경하고, 마음에 드는 집을 골라보세요.</p>
   </section>
-  <div class="sh all"><h2>전체 하우스 <span class="lc" id="lc"></span></h2>
+  <div class="sh all"><h2><span id="lt">전체 하우스</span> <span class="lc" id="lc"></span></h2>
     <select class="sort" id="sort" aria-label="정렬"><option value="new">최신순</option><option value="low">낮은 가격순</option><option value="high">높은 가격순</option><option value="name">이름순</option></select>
   </div>
   <div class="tools" id="tools">
@@ -204,7 +211,7 @@ footer{padding:10px 0 34px;color:#6c6c72;font-size:12px;text-align:center}
       </div>
       <div class="buy">
         <div class="prow"><div class="pv"><b id="dPrice"></b><span class="st" id="dStock"></span></div>
-        <button class="share" id="share" type="button"><svg class="i" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg><span>링크 복사</span></button></div>
+        <div class="acts"><button class="dheart" id="dWish" type="button" aria-pressed="false" aria-label="찜하기"><svg class="i" viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></button><button class="share" id="share" type="button"><svg class="i" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg><span>링크 복사</span></button></div></div>
         <p class="shint">복사한 링크를 문의할 때 같이 보내 주세요</p>
       </div>
     </div>
@@ -220,202 +227,202 @@ footer{padding:10px 0 34px;color:#6c6c72;font-size:12px;text-align:center}
 const SHOP_NAME = "하우스 샘플";
 const PRICE = 7000;
 const HOUSES = [
-{seller:"B",color:"#4a3f5a",id:"b-blackwood",tag:"고딕",name:"비밀의 검은 숲 고딕 저택",en:"The Secret Blackwood | Gothic Manor & Grove | Tiny Home House",stock:true,price:6700,
+{seller:"B",color:"#4a3f5a",id:"b-blackwood",tag:"고딕",name:"비밀의 검은 숲 고딕 저택",en:"The Secret Blackwood | Gothic Manor & Grove | Tiny Home House",stock:true,usd:1.7,price:7100,
   desc:"짙은 숲으로 둘러싸인 비밀스러운 고딕 저택과 정원이에요.\n촛불 샹들리에 아래 피아노와 주방이 있는 거실, 책장과 벽난로 서재, 난간 위 캐노피 침대가 놓인 침실, 마당엔 연못과 모닥불, 빛나는 포털이 있어요.",list:["숲속 고딕 저택 외관","샹들리에와 피아노 거실","난간 위 캐노피 침실","연못과 모닥불 정원"],images:[1,2,3,4,5].map(i=>`images/b-blackwood-${i}.jpg`)},
-{seller:"B",color:"#c9a0c0",id:"b-rose-garden",tag:"자연",name:"장미 덩굴 숲속 코티지",en:"[Cute-Nature]💐Rose Garden Cottage | Cozy Furnished | Tiny Home House",stock:true,price:6900,
+{seller:"B",color:"#c9a0c0",id:"b-rose-garden",tag:"자연",name:"장미 덩굴 숲속 코티지",en:"[Cute-Nature]💐Rose Garden Cottage | Cozy Furnished | Tiny Home House",stock:true,usd:1.85,price:7300,
   desc:"장미 덩굴이 지붕을 감싼 숲속의 2층 코티지예요.\n랜턴이 빛나는 마당을 지나면 샹들리에 아래 주방과 펫 공간, 장미 장식 거실, 커튼 두른 침대와 책장 드레스룸, 창가 흔들의자가 놓인 베란다가 이어져요.",list:["장미 덩굴 2층 코티지","샹들리에 주방과 펫 공간","커튼 침대와 드레스룸","흔들의자 베란다"],images:[1,2,3,4,5].map(i=>`images/b-rose-garden-${i}.jpg`)},
-{seller:"B",color:"#2f6fb8",id:"b-ocean-palace",tag:"바다",name:"달빛 심해 푸른 바다 궁전",en:"𓏲๋࣭࣪˖🪼[Massive- Unique]🌒 Moonlit Abyssal Azure Ocean Palace | Mystical Underwater Fantasy | Tiny Home House",stock:true,price:7000,
+{seller:"B",color:"#2f6fb8",id:"b-ocean-palace",tag:"바다",name:"달빛 심해 푸른 바다 궁전",en:"𓏲๋࣭࣪˖🪼[Massive- Unique]🌒 Moonlit Abyssal Azure Ocean Palace | Mystical Underwater Fantasy | Tiny Home House",stock:true,usd:1.9,price:7400,
   desc:"푸른 심해 바닥에 우뚝 선 거대한 바다 궁전이에요.\n둥근 돔 지붕과 기둥 사이로 물빛이 반짝이고, 안쪽엔 해골 촛대와 촉수 장식이 있는 넓은 연회장, 모닥불 테이블 거실, 눈꽃 무늬 바닥 방이 있어요.",list:["심해 속 거대한 돔 궁전","해골 촛대 연회장","모닥불 테이블 거실","눈꽃 무늬 바닥 방"],images:[1,2,3,4].map(i=>`images/b-ocean-palace-${i}.jpg`)},
-{seller:"B",color:"#5a6270",id:"b-gloomveil",tag:"고딕",name:"잿빛 고딕 침실 속 미니 인형의 집",en:"ཐི ྐꨄ︎ ཋྀ [Dark] ١٥٧٤ mini dollhouse in ❥ gloomveil chamber | gothic noir | tiny home house",stock:true,price:6900,
+{seller:"B",color:"#5a6270",id:"b-gloomveil",tag:"고딕",name:"잿빛 고딕 침실 속 미니 인형의 집",en:"ཐི ྐꨄ︎ ཋྀ [Dark] ١٥٧٤ mini dollhouse in ❥ gloomveil chamber | gothic noir | tiny home house",stock:true,usd:1.85,price:7300,
   desc:"잿빛 돌벽과 검은 샹들리에로 꾸민 고딕 침실 안에 작은 인형의 집이 놓인 하우스예요.\n금 간 거울과 촛대, 체크무늬 바닥의 2층 미니 인형의 집, 하얀 토끼 인형과 흔들목마, 커다란 옷장이 있는 어둡고 차분한 분위기예요.",list:["2층 미니 인형의 집","금 간 거울과 촛대","검은 샹들리에 침실","토끼 인형과 흔들목마"],images:[1,2,3].map(i=>`images/b-gloomveil-${i}.jpg`)},
-{seller:"B",color:"#e89a7a",id:"b-rose-blossom",tag:"럭셔리",name:"노을빛 장미 빅토리안 저택",en:"[Modern - Cute] Rose Blossom Residence | Victorian Mansion Style | Tiny Home House",stock:true,price:7100,
+{seller:"B",color:"#e89a7a",id:"b-rose-blossom",tag:"럭셔리",name:"노을빛 장미 빅토리안 저택",en:"[Modern - Cute] Rose Blossom Residence | Victorian Mansion Style | Tiny Home House",stock:true,usd:2,price:7500,
   desc:"노을빛 하늘 아래 우아하게 선 로즈골드 톤의 빅토리안 대저택이에요.\n양쪽으로 휘어진 계단과 발코니, 샹들리에가 빛나는 넓은 거실과 계단, 아치형 창이 이어진 복도, 캐노피 침대가 있는 침실로 꾸며져 있어요.",list:["양쪽 곡선 계단 저택 외관","샹들리에 넓은 거실","아치형 창 복도","캐노피 침대 침실"],images:[1,2,3,4,5].map(i=>`images/b-rose-blossom-${i}.jpg`)},
-{seller:"B",color:"#a9c3e8",id:"b-snowglow-doll",tag:"겨울",name:"눈 내리는 스노우볼 미니 인형의 집",en:"𓏲๋࣭࣪˖🎐⃝[Cute] 𐔌՞. .՞𐦯💠mini dollhouse in ❥ snowglow sphere | tiny home house",stock:true,price:6500,
+{seller:"B",color:"#a9c3e8",id:"b-snowglow-doll",tag:"겨울",name:"눈 내리는 스노우볼 미니 인형의 집",en:"𓏲๋࣭࣪˖🎐⃝[Cute] 𐔌՞. .՞𐦯💠mini dollhouse in ❥ snowglow sphere | tiny home house",stock:true,usd:1.55,price:6800,
   desc:"눈 내리는 스노우볼 안에 쏙 들어간 듯한 2층짜리 미니 인형의 집이에요.\n해 모양 샹들리에 주방과 토끼 쿠션 소파, 꽃 러그를 깐 다락방, 빛나는 꽃 분수가 있는 공주 침실, 곰인형이 앉은 파란 침실이 있어요.",list:["스노우볼 속 2층 인형의 집","해 모양 샹들리에 주방","빛나는 꽃 분수 침실","곰인형 파란 침실"],images:[1,2,3,4,5].map(i=>`images/b-snowglow-doll-${i}.jpg`)},
-{seller:"B",color:"#8a3fc9",id:"b-cyber-hideout",tag:"네온",name:"네온 사이버펑크 비밀 아지트",en:"👾🌀[Modern-Dark]💾 Neon ⁴⁰⁴ | Futuristic Cyberpunk Hideout | Tiny Home House",stock:true,price:6700,
+{seller:"B",color:"#8a3fc9",id:"b-cyber-hideout",tag:"네온",name:"네온 사이버펑크 비밀 아지트",en:"👾🌀[Modern-Dark]💾 Neon ⁴⁰⁴ | Futuristic Cyberpunk Hideout | Tiny Home House",stock:true,usd:1.7,price:7100,
   desc:"보라·하늘색 네온 간판이 빛나는 밤거리 속 사이버펑크 아지트예요.\n배관과 네온 줄 조명이 지나가는 실내에 음료 냉장고와 카운터, 게이밍 책상, 펫 공간과 침대가 있는 어둡고 힙한 분위기예요.",list:["네온 간판 빌딩 외관","배관과 네온 줄 조명","음료 냉장고와 카운터","게이밍 책상과 침실"],images:[1,2,3,4,5].map(i=>`images/b-cyber-hideout-${i}.jpg`)},
-{seller:"B",color:"#c9a3d6",id:"b-unicorn-paradise",tag:"몽환",name:"무지개 유니콘 사탕 왕국",en:"🌈[Cute - Fantasy]🦄 Balloon Unicorn Rainbow Paradise | Tiny Home House",stock:true,price:7100,
+{seller:"B",color:"#c9a3d6",id:"b-unicorn-paradise",tag:"몽환",name:"무지개 유니콘 사탕 왕국",en:"🌈[Cute - Fantasy]🦄 Balloon Unicorn Rainbow Paradise | Tiny Home House",stock:true,usd:2,price:7500,
   desc:"무지개와 막대사탕 나무가 둘러싼 유니콘 동화 속 왕국이에요.\n무지개 다리를 건너면 분홍 성과 유니콘 분수 광장이 나오고, 안쪽엔 꽃무늬 러그를 깐 파스텔 주방과 거실, 밖에는 왕관 텐트와 모닥불 캠핑장이 있어요.",list:["무지개 다리와 분홍 성","유니콘 분수 광장","파스텔 주방과 거실","왕관 텐트 캠핑장"],images:[1,2,3,4,5].map(i=>`images/b-unicorn-paradise-${i}.jpg`)},
-{seller:"B",color:"#e8d6b8",id:"b-vanilla-loft",tag:"모던",name:"바닐라 크림 럭셔리 로프트",en:"🖤[Cute - Modern] 🍦 Vanilla Girl Luxury Loft | Tiny Home House",stock:true,price:5800,
+{seller:"B",color:"#e8d6b8",id:"b-vanilla-loft",tag:"모던",name:"바닐라 크림 럭셔리 로프트",en:"🖤[Cute - Modern] 🍦 Vanilla Girl Luxury Loft | Tiny Home House",stock:true,usd:1,price:6000,
   desc:"바닐라 크림색과 은은한 핑크로 꾸민 고급스러운 원룸 로프트예요.\n금빛 샹들리에 아래 주방과 펫 침대, 커튼을 두른 아치 침대와 하늘색 소파, 둥근 검은 거울이 있는 화장대가 있어요.",list:["금빛 샹들리에 주방","커튼 두른 아치 침대","하늘색 소파 거실","둥근 거울 화장대"],images:[1,2,3].map(i=>`images/b-vanilla-loft-${i}.jpg`)},
-{seller:"B",color:"#2a3a7a",id:"b-obsidian-tower",tag:"고딕",name:"은하수 밤하늘 흑요석 탑",en:"𒄆[Dark]🌌🜋 The Obsidian Tower 𓌖 Medieval Castle | Tiny Home House",stock:true,price:7800,
+{seller:"B",color:"#2a3a7a",id:"b-obsidian-tower",tag:"고딕",name:"은하수 밤하늘 흑요석 탑",en:"𒄆[Dark]🌌🜋 The Obsidian Tower 𓌖 Medieval Castle | Tiny Home House",stock:true,usd:2.5,price:8300,
   desc:"은하수가 흐르는 밤하늘 아래 바위섬 위에 선 새까만 중세 고딕 탑이에요.\n늘어진 나무와 정원 아치가 있는 섬 마당, 안쪽엔 아치형 창과 체크무늬 바닥, 해골 장식과 촛불이 놓인 어둡고 신비로운 방들이 있어요.",list:["은하수 밤하늘 바위섬","뾰족한 첨탑 중세 탑","아치형 창과 체크 바닥","해골 장식과 촛불"],images:[1,2,3,4,5].map(i=>`images/b-obsidian-tower-${i}.jpg`)},
-{seller:"B",color:"#e8d3a8",id:"b-little-bakery",tag:"파스텔",name:"크림빛 작은 빵집 카페",en:"[Cute] ★ Little Bakery Cafe | Tiny Home House",stock:true,price:6000,
+{seller:"B",color:"#e8d3a8",id:"b-little-bakery",tag:"파스텔",name:"크림빛 작은 빵집 카페",en:"[Cute] ★ Little Bakery Cafe | Tiny Home House",stock:true,usd:1.1,price:6200,
   desc:"크림색과 하늘색 차양으로 꾸민 아담한 2층 빵집 카페예요.\n테라스 테이블이 놓인 아치형 입구를 지나면 빵과 커피머신이 놓인 카운터가 있고, 열기구 장식과 아기 침대가 있는 파스텔 방도 있어요.",list:["하늘색 차양 2층 빵집","테라스 카페 테이블","빵과 커피머신 카운터","열기구 장식 파스텔 방"],images:[1,2,3,4].map(i=>`images/b-little-bakery-${i}.jpg`)},
-{seller:"B",color:"#c9a08a",id:"b-vintage-oasis",tag:"해변",name:"야자수 섬 빈티지 별장",en:"🏝️🍸[Modern - Nature] ⛱Vintage Oasis Residence | Cozy Island Escape | Tiny Home House",stock:true,price:6900,
+{seller:"B",color:"#c9a08a",id:"b-vintage-oasis",tag:"해변",name:"야자수 섬 빈티지 별장",en:"🏝️🍸[Modern - Nature] ⛱Vintage Oasis Residence | Cozy Island Escape | Tiny Home House",stock:true,usd:1.85,price:7300,
   desc:"야자수로 둘러싸인 작은 섬 위에 지은 로즈우드 톤의 빈티지 2층 별장이에요.\n피크닉 매트와 파고라가 있는 정원, 둥근 책장과 프릴 테이블 주방, 벽난로와 행잉 체어 거실, 원형 창 앞 욕조가 있는 욕실까지 갖췄어요.",list:["야자수 섬 위 2층 별장","둥근 책장과 프릴 테이블","벽난로와 행잉 체어 거실","원형 창 욕조 욕실"],images:[1,2,3,4,5].map(i=>`images/b-vintage-oasis-${i}.jpg`)},
-{seller:"B",color:"#3fb8b0",id:"b-mystic-shroom",tag:"몽환",name:"빛나는 버섯 요정의 정원",en:"🍃𓆤🍥[Fantasy-Nature]🍄Mystic Shroom Realm | Glowing Fairy Garden | Tiny Home House",stock:true,price:7300,
+{seller:"B",color:"#3fb8b0",id:"b-mystic-shroom",tag:"몽환",name:"빛나는 버섯 요정의 정원",en:"🍃𓆤🍥[Fantasy-Nature]🍄Mystic Shroom Realm | Glowing Fairy Garden | Tiny Home House",stock:true,usd:2.1,price:7700,
   desc:"반짝이는 빛과 커다란 빨간 버섯 집이 있는 신비로운 요정의 숲이에요.\n청록빛 거대한 나무 아래로 분홍 소용돌이 마법진, 반딧불이 길, 알록달록한 버섯과 꽃, 나무다리가 어우러져 있어요.",list:["빨간 버섯 집","청록빛 거대한 나무","분홍 소용돌이 마법진","반딧불이와 알록달록 버섯"],images:[1,2,3,4,5].map(i=>`images/b-mystic-shroom-${i}.jpg`)},
-{seller:"A",color:"#7a2a33",id:"a-vampire-castle",tag:"고딕",name:"안개 속 뱀파이어 고딕 성",en:"Vampire Gothic Castle House",stock:true,price:6900,
+{seller:"A",color:"#7a2a33",id:"a-vampire-castle",tag:"고딕",name:"안개 속 뱀파이어 고딕 성",en:"Vampire Gothic Castle House",stock:true,usd:1.85,price:7300,
   desc:"짙은 안개에 싸인 숲속 언덕 위, 뾰족한 첨탑이 솟은 뱀파이어의 고딕 성이에요.\n스테인드글라스 창 아래 붉은 캐노피 침대가 있는 침실, 촛불이 줄지은 긴 만찬 테이블과 붉은 카펫 홀이 있어요.",list:["안개 낀 숲속 첨탑 성","스테인드글라스 침실","붉은 캐노피 침대","촛불 켠 긴 만찬 테이블"],images:[1,2,3,4].map(i=>`images/a-vampire-castle-${i}.jpg`)},
-{seller:"A",color:"#8a5fa8",id:"a-rapunzel-tower",tag:"캐릭터",name:"라푼젤 풍등 마법의 탑",en:"Disney Rapunzel Tower house",stock:true,price:6900,
+{seller:"A",color:"#8a5fa8",id:"a-rapunzel-tower",tag:"캐릭터",name:"라푼젤 풍등 마법의 탑",en:"Disney Rapunzel Tower house",stock:true,usd:1.85,price:7300,
   desc:"디즈니 라푼젤의 탑을 그대로 옮겨 놓은 동화 같은 하우스예요.\n풍등이 떠오르는 밤하늘 아래 담쟁이 감긴 높은 탑이 서 있고, 안에는 빨간 커튼과 벽난로, 물레, 무지개 러그, 노란 옷장과 별 장식 캐노피 침대가 있어요.",list:["풍등이 뜬 밤하늘 탑","빨간 커튼과 벽난로","물레와 무지개 러그","별 장식 캐노피 침대"],images:[1,2,3,4,5].map(i=>`images/a-rapunzel-tower-${i}.jpg`)},
-{seller:"A",color:"#a68670",id:"a-kangaroo-coffee",tag:"모던",name:"캥거루 커피 브라운 카페 하우스",en:"Kangaroo Coffee Brown House",stock:true,price:5800,
+{seller:"A",color:"#a68670",id:"a-kangaroo-coffee",tag:"모던",name:"캥거루 커피 브라운 카페 하우스",en:"Kangaroo Coffee Brown House",stock:true,usd:0.99,price:6000,
   desc:"커피색과 크림색 줄무늬로 꾸민 아늑한 카페 느낌의 하우스예요.\n커다란 캥거루 인형이 있는 거실, 줄무늬 차양이 달린 카페 선반과 동그란 테이블, 체크 타일 주방이 이어져 있어요.",list:["커다란 캥거루 인형","줄무늬 차양 카페 선반","동그란 카페 테이블","체크 타일 주방"],images:[1,2].map(i=>`images/a-kangaroo-coffee-${i}.jpg`)},
-{seller:"A",color:"#4fb8c9",id:"a-spongebob-restaurant",tag:"캐릭터",name:"스폰지밥 집게리아 레스토랑 하우스",en:"Spongebob Restaurant House",stock:true,price:5800,
+{seller:"A",color:"#4fb8c9",id:"a-spongebob-restaurant",tag:"캐릭터",name:"스폰지밥 집게리아 레스토랑 하우스",en:"Spongebob Restaurant House",stock:true,usd:0.99,price:6000,
   desc:"스폰지밥의 집과 집게리아를 섞어 꾸민 바닷속 레스토랑 하우스예요.\n스폰지밥 얼굴 러그와 핑크 주방, 다람이 인형과 닻 장식, 조타륜 모양 식탁이 놓인 집게리아 홀, 플랑크톤 장식이 있는 꽃무늬 벽 방이 있어요.",list:["스폰지밥 얼굴 러그","조타륜 식탁 집게리아 홀","다람이 인형과 닻 장식","꽃무늬 벽 주방"],images:[1,2,3].map(i=>`images/a-spongebob-restaurant-${i}.jpg`)},
-{seller:"A",color:"#8b5a3c",id:"a-choco-batdragon",tag:"디저트",name:"초박 초콜릿 디저트 숲 하우스",en:"Chocolate Bat Dragon House",stock:true,price:5800,
+{seller:"A",color:"#8b5a3c",id:"a-choco-batdragon",tag:"디저트",name:"초박 초콜릿 디저트 숲 하우스",en:"Chocolate Bat Dragon House",stock:true,usd:0.99,price:6000,
   desc:"초콜릿 박쥐용 초박이 지키는 달콤한 디저트 숲속 하우스예요.\n체크무늬 웨이퍼 풍차 지붕, 2단 케이크와 체리 장식 정원, 안쪽엔 초콜릿 조각 벽과 도넛 의자, 크림 바닥으로 꾸민 방이 있어요.",list:["커다란 초박 인형","웨이퍼 풍차 지붕","2단 케이크와 체리 정원","도넛 의자와 초콜릿 벽"],images:[1,2,3,4].map(i=>`images/a-choco-batdragon-${i}.jpg`)},
-{seller:"A",color:"#a9bccb",id:"a-frostlace-royal",tag:"몽환",name:"서리빛 레이스 공주 침실",en:"Frostlace Royal Bedroom House",stock:true,price:6200,
+{seller:"A",color:"#a9bccb",id:"a-frostlace-royal",tag:"몽환",name:"서리빛 레이스 공주 침실",en:"Frostlace Royal Bedroom House",stock:true,usd:1.25,price:6400,
   desc:"푸른빛 회색과 연분홍으로 꾸민 우아한 공주 침실 하우스예요.\n기둥과 커튼이 드리운 큰 창, 프릴 테이블과 다이얼 전화기, 담쟁이 덩굴 장식, 계단 위 둥근 휴식 공간이 몽환적으로 어우러져 있어요.",list:["기둥과 커튼 드리운 창","프릴 테이블과 다이얼 전화기","담쟁이 덩굴 장식","계단 위 둥근 휴식 공간"],images:[1,2,3,4,5].map(i=>`images/a-frostlace-royal-${i}.jpg`)},
-{seller:"A",color:"#cfc5b8",id:"a-white-grinding",tag:"모던",name:"크림 화이트 별빛 펫 하우스",en:"Modern White Grinding House",stock:true,price:5800,
+{seller:"A",color:"#cfc5b8",id:"a-white-grinding",tag:"모던",name:"크림 화이트 별빛 펫 하우스",en:"Modern White Grinding House",stock:true,usd:0.99,price:6000,
   desc:"크림색과 화이트로 차분하게 꾸민 펫 키우기용 하우스예요.\n원형 조명과 기둥이 있는 거실, 무지개 조명과 풍선 장식, 옷걸이와 알파벳 블록, 별 장식 벽 아래 펫 침대와 밥그릇이 줄지어 있어요.",list:["원형 조명과 기둥 거실","무지개 조명과 풍선 장식","옷걸이와 알파벳 블록","별 장식 벽 펫 침대 공간"],images:[1,2,3,4].map(i=>`images/a-white-grinding-${i}.jpg`)},
-{seller:"A",color:"#c97a6a",id:"a-ghibli-cliff",tag:"캐릭터",name:"지브리 토토로 단풍 절벽 하우스",en:"Ghibli Grinding Cliff House",stock:true,price:6300,
+{seller:"A",color:"#c97a6a",id:"a-ghibli-cliff",tag:"캐릭터",name:"지브리 토토로 단풍 절벽 하우스",en:"Ghibli Grinding Cliff House",stock:true,usd:1.35,price:6500,
   desc:"지브리 감성으로 꾸민 단풍 가득한 절벽 위 펫 하우스예요.\n토토로 인형과 피크닉 매트가 있는 언덕을 따라 붉은 계단을 오르면, 펫 침대와 밥그릇이 줄지은 아늑한 원목 오두막이 나와요.",list:["토토로 인형과 피크닉 매트","단풍나무 절벽과 붉은 계단","펫 침대·밥그릇이 줄지은 방","하늘에 뜬 작은 섬"],images:[1,2,3,4].map(i=>`images/a-ghibli-cliff-${i}.jpg`)},
-{seller:"A",color:"#c9737a",id:"a-autumn-waterfall",tag:"가을",name:"분홍 단풍 연못 2층 저택",en:"Autumn Manor Waterfall House",stock:true,price:6400,
+{seller:"A",color:"#c9737a",id:"a-autumn-waterfall",tag:"가을",name:"분홍 단풍 연못 2층 저택",en:"Autumn Manor Waterfall House",stock:true,usd:1.45,price:6700,
   desc:"분홍빛 단풍나무와 붉은 노을에 둘러싸인 하얀 2층 저택이에요.\n연못과 피크닉 매트가 있는 정원, 시계탑과 수레 장식, 캐노피 침대가 있는 핑크 침실, 하트 러그를 깐 주방이 있어요.",list:["분홍 단풍나무 정원","연못과 피크닉 매트","캐노피 침대 핑크 침실","하트 러그 주방"],images:[1,2,3,4].map(i=>`images/a-autumn-waterfall-${i}.jpg`)},
-{seller:"A",color:"#5aa6e0",id:"a-toy-story",tag:"캐릭터",name:"토이스토리 펀코팝 장난감 방",en:"Toy Story 🦖 FunkoPop House",stock:true,price:7500,
+{seller:"A",color:"#5aa6e0",id:"a-toy-story",tag:"캐릭터",name:"토이스토리 펀코팝 장난감 방",en:"Toy Story 🦖 FunkoPop House",stock:true,usd:2.25,price:7900,
   desc:"토이스토리 앤디의 방을 펀코팝 피규어 스타일로 꾸민 하우스예요.\n구름 벽지 아래 우디와 버즈, 제시 펀코팝 상자, 렉스와 햄, 블록 장난감이 가득하고, 밖에는 레이싱 트랙과 외계인 크레인 게임이 있어요.",list:["우디·버즈·제시 펀코팝 상자","렉스와 햄 인형","구름 벽지 앤디의 방","레이싱 트랙과 외계인 크레인"],images:[1,2,3,4,5].map(i=>`images/a-toy-story-${i}.jpg`)},
-{seller:"A",color:"#d99a7a",id:"a-japan-traditional",tag:"일본풍",name:"벚꽃 다다미 온천 전통 가옥",en:"Japanese Traditional House",stock:true,price:6200,
+{seller:"A",color:"#d99a7a",id:"a-japan-traditional",tag:"일본풍",name:"벚꽃 다다미 온천 전통 가옥",en:"Japanese Traditional House",stock:true,usd:1.25,price:6400,
   desc:"벚꽃 장식과 다다미방으로 꾸민 아늑한 일본 전통 가옥이에요.\n고타츠와 초밥 상이 놓인 거실, 대나무와 석등이 있는 실내 노천탕, 둥근 창 아래 이불을 편 다다미 침실이 있어요.",list:["고타츠와 초밥 상 거실","석등이 있는 실내 노천탕","둥근 창 다다미 침실","벚꽃 덩굴 장식"],images:[1,2,3,4].map(i=>`images/a-japan-traditional-${i}.jpg`)},
-{seller:"A",color:"#b98a6e",id:"a-autumn-ivory",tag:"가을",name:"가을 노을 아이보리 대저택",en:"Autumn Ivory Manor House",stock:true,price:6900,
+{seller:"A",color:"#b98a6e",id:"a-autumn-ivory",tag:"가을",name:"가을 노을 아이보리 대저택",en:"Autumn Ivory Manor House",stock:true,usd:1.85,price:7300,
   desc:"노을 진 가을 산자락 아래 자리한 아이보리빛 2층 대저택이에요.\n연못과 나무다리가 있는 정원, 창문 가득한 침실, 아일랜드 주방, 아치형 계단이 있는 거실을 베이지톤으로 차분하게 꾸몄어요.",list:["연못과 나무다리 정원","노을 보이는 창가 침실","아일랜드 식탁 주방","아치형 계단 거실"],images:[1,2,3,4].map(i=>`images/a-autumn-ivory-${i}.jpg`)},
-{seller:"A",color:"#b8b4d0",id:"a-white-penthouse",tag:"모던",name:"도시 야경 화이트 복층 펜트하우스",en:"Modern White Pent House",stock:true,price:5800,
+{seller:"A",color:"#b8b4d0",id:"a-white-penthouse",tag:"모던",name:"도시 야경 화이트 복층 펜트하우스",en:"Modern White Pent House",stock:true,usd:0.99,price:6000,
   desc:"통창 너머로 빌딩 숲이 보이는 화이트톤 복층 펜트하우스예요.\n원형 링 조명 아래 넓은 거실과 대형 TV, 유리 계단, 아일랜드 주방, 복층 침실, 원형 조명 거울 욕실까지 갖췄어요.",list:["빌딩 숲이 보이는 통창","원형 링 조명 거실","유리 계단과 복층 침실","원형 조명 거울 욕실"],images:[1,2,3,4,5].map(i=>`images/a-white-penthouse-${i}.jpg`)},
-{seller:"A",color:"#e9a3b6",id:"a-berrykuma",tag:"캐릭터",name:"리락쿠마 딸기 곰 펫 하우스",en:"Berrykuma Grinding House",stock:true,price:5800,
+{seller:"A",color:"#e9a3b6",id:"a-berrykuma",tag:"캐릭터",name:"리락쿠마 딸기 곰 펫 하우스",en:"Berrykuma Grinding House",stock:true,usd:0.99,price:6000,
   desc:"연분홍 벽에 리락쿠마와 딸기 장식을 가득 채운 펫 키우기용 하우스예요.\n곰돌이 얼굴 액자, 펫 침대가 줄지은 아치 선반, 곰 발바닥 러그, 캣타워와 커다란 곰 인형들이 놓여 있어요.",list:["리락쿠마 얼굴 액자","펫 침대가 줄지은 아치 선반","곰 얼굴 모양 러그","곰 인형과 캣타워"],images:[1,2,3].map(i=>`images/a-berrykuma-${i}.jpg`)},
-{seller:"A",color:"#e8b9c0",id:"a-blush-cream",tag:"파스텔",name:"연분홍 크림 복층 시티하우스",en:"Blush Cream City House",stock:true,price:6000,
+{seller:"A",color:"#e8b9c0",id:"a-blush-cream",tag:"파스텔",name:"연분홍 크림 복층 시티하우스",en:"Blush Cream City House",stock:true,usd:1.15,price:6200,
   desc:"연분홍과 크림색으로 꾸민 복층 구조의 도시형 하우스예요.\n도시 야경이 보이는 창가 거실, 라탄 소파와 벽난로, 핑크 의자 아일랜드 주방, 옷걸이와 책상이 있는 2층 침실이 있어요.",list:["야경 보이는 창가 거실","라탄 소파와 벽난로","핑크 의자 아일랜드 주방","옷걸이 있는 복층 침실"],images:[1,2,3,4,5].map(i=>`images/a-blush-cream-${i}.jpg`)},
-{seller:"A",color:"#f08a5d",id:"a-harp-seal",tag:"해변",name:"하프물범 노을 비치하우스",en:"Harp Seal Beach House",stock:true,price:5800,
+{seller:"A",color:"#f08a5d",id:"a-harp-seal",tag:"해변",name:"하프물범 노을 비치하우스",en:"Harp Seal Beach House",stock:true,usd:0.99,price:6000,
   desc:"노을 진 바닷가 섬 위에 세운 하프물범 테마 비치하우스예요.\n야자수와 파라솔, 선베드가 놓인 모래사장 옆에 해적선이 떠 있고, 실내는 파스텔톤 욕실과 주방, 서핑보드가 있는 방으로 귀엽게 꾸몄어요.",list:["하프물범이 올라앉은 비치하우스","야자수와 선베드 모래사장","파스텔톤 주방과 욕실","바다 위 해적선 장식"],images:[1,2,3,4,5].map(i=>`images/a-harp-seal-${i}.jpg`)},
-{seller:"A",color:"#d8cbb0",id:"a-white-apartelle",tag:"모던",name:"복층 침대 화이트 원룸 오피스텔",en:"Modern White Apartelle House",stock:true,price:6700,
+{seller:"A",color:"#d8cbb0",id:"a-white-apartelle",tag:"모던",name:"복층 침대 화이트 원룸 오피스텔",en:"Modern White Apartelle House",stock:true,usd:1.65,price:7000,
   desc:"화이트와 원목 톤으로 꾸민 아늑한 모던 원룸 오피스텔이에요.\n복층 침대 아래 컴퓨터 책상과 책장, 아일랜드 식탁 주방, 파스텔 쿠션 소파 거실, 깔끔한 샤워부스 욕실이 있어요.",list:["복층 침대와 책상 공간","아일랜드 식탁 주방","파스텔 쿠션 소파 거실","샤워부스 욕실"],images:[1,2,3,4,5].map(i=>`images/a-white-apartelle-${i}.jpg`)},
-{seller:"A",color:"#b9b0b4",id:"a-central-park",tag:"모던",name:"뉴욕 야경 화이트 아파트",en:"Central Park Apartment House",stock:true,price:6200,
+{seller:"A",color:"#b9b0b4",id:"a-central-park",tag:"모던",name:"뉴욕 야경 화이트 아파트",en:"Central Park Apartment House",stock:true,usd:1.25,price:6400,
   desc:"통창 너머로 도시 야경이 보이는 넓고 하얀 고급 아파트예요.\n창가 거품 욕조, 조명 거울 화장대, 커튼 걸린 넓은 거실과 원목 바닥, 체크 타일 드레스룸까지 화이트톤으로 맞췄어요.",list:["야경 보이는 창가 욕조","조명 거울 화장대","커튼 걸린 넓은 거실","체크 타일 드레스룸"],images:[1,2,3,4].map(i=>`images/a-central-park-${i}.jpg`)},
-{seller:"A",color:"#e0443a",id:"a-mario-racetrack",tag:"캐릭터",name:"슈퍼마리오 레이싱 트랙 하우스",en:"Super Mario Racetrack House",stock:true,price:5800,
+{seller:"A",color:"#e0443a",id:"a-mario-racetrack",tag:"캐릭터",name:"슈퍼마리오 레이싱 트랙 하우스",en:"Super Mario Racetrack House",stock:true,usd:0.99,price:6000,
   desc:"슈퍼마리오 세계를 옮겨 놓은 레이싱 트랙 하우스예요.\n초록 토관과 파이어 플라워, 버섯 블록, 미니 레이스 트랙 주변에 마리오와 쿠파, 부끄부끄, 봄병 인형이 가득해요.",list:["마리오와 쿠파 인형","초록 토관과 파이어 플라워","버섯 블록과 미니 레이스 트랙","부끄부끄와 봄병 장식"],images:[1,2,3].map(i=>`images/a-mario-racetrack-${i}.jpg`)},
-{seller:"A",color:"#8fb36a",id:"a-adventure-time",tag:"캐릭터",name:"어드벤처 타임 핀과 제이크 나무집",en:"Adventure Time | Tree House",stock:true,price:5800,
+{seller:"A",color:"#8fb36a",id:"a-adventure-time",tag:"캐릭터",name:"어드벤처 타임 핀과 제이크 나무집",en:"Adventure Time | Tree House",stock:true,usd:0.99,price:6000,
   desc:"어드벤처 타임의 핀과 제이크가 사는 나무집을 그대로 꾸민 하우스예요.\n커다란 나무 안쪽에 핀과 제이크 인형, 비모, 책더미와 책장, 흔들의자, 망원경이 아기자기하게 놓여 있어요.",list:["핀과 제이크 인형","비모와 원형 테이블","책장과 쌓인 책더미","흔들의자와 망원경"],images:[1,2,3].map(i=>`images/a-adventure-time-${i}.jpg`)},
-{seller:"A",color:"#4aa860",id:"a-swanwood-cottage",tag:"자연",name:"백조 연못 숲속 통나무집",en:"Swanwood Cottage House",stock:true,price:6000,
+{seller:"A",color:"#4aa860",id:"a-swanwood-cottage",tag:"자연",name:"백조 연못 숲속 통나무집",en:"Swanwood Cottage House",stock:true,usd:1.15,price:6200,
   desc:"백조가 노니는 연못과 랜턴 걸린 숲속에 자리한 아늑한 통나무 오두막이에요.\n굴뚝 연기 나는 오두막 안에는 원목 주방과 알파벳 블록이 있고, 마당엔 피크닉 테이블과 그루터기 의자가 있어요.",list:["백조가 떠 있는 연못","랜턴 걸린 숲속 마당","원목 주방과 식탁","피크닉 테이블과 그루터기"],images:[1,2,3,4,5].map(i=>`images/a-swanwood-cottage-${i}.jpg`)},
-{seller:"A",color:"#1f9e7a",id:"a-squid-game",tag:"캐릭터",name:"오징어 게임 숙소 맵 하우스",en:"Squid Game Map House",stock:true,price:6800,
+{seller:"A",color:"#1f9e7a",id:"a-squid-game",tag:"캐릭터",name:"오징어 게임 숙소 맵 하우스",en:"Squid Game Map House",stock:true,usd:1.75,price:7100,
   desc:"오징어 게임 속 장소들을 그대로 옮겨 놓은 맵 하우스예요.\n2층 침대가 빽빽한 초록 숙소와 금색 돼지 저금통, 무지개 트랙 놀이터, 알록달록한 문이 둘러싼 케이크 방, \"무궁화 꽃이 피었습니다\" 복도가 있어요.",list:["2층 침대 숙소와 돼지 저금통","무지개 트랙 놀이터","색색 문이 둘러싼 원형 방","무궁화 꽃 게임 복도"],images:[1,2,3,4,5].map(i=>`images/a-squid-game-${i}.jpg`)},
-{seller:"A",color:"#c99a5e",id:"a-honeybrook-falls",tag:"자연",name:"꿀빛 폭포 기둥 별장",en:"Honeybrook Falls House",stock:true,price:6400,
+{seller:"A",color:"#c99a5e",id:"a-honeybrook-falls",tag:"자연",name:"꿀빛 폭포 기둥 별장",en:"Honeybrook Falls House",stock:true,usd:1.45,price:6700,
   desc:"폭포가 흐르는 바위 언덕 옆, 꿀빛 원목과 하얀 기둥으로 지은 아늑한 별장이에요.\n아치형 창가 의자와 담쟁이 기둥, 펫 침대 선반, 하트 의자가 놓인 주방과 계단식 거실이 있어요.",list:["폭포와 나무다리 정원","아치형 창가 의자","담쟁이 감긴 기둥","하트 의자 주방"],images:[1,2,3,4].map(i=>`images/a-honeybrook-falls-${i}.jpg`)},
-{seller:"A",color:"#26304f",id:"a-obsidian-cabin",tag:"고딕",name:"흑요석 눈 내리는 숲속 오두막",en:"Obsidian Cabin House",stock:true,price:6700,
+{seller:"A",color:"#26304f",id:"a-obsidian-cabin",tag:"고딕",name:"흑요석 눈 내리는 숲속 오두막",en:"Obsidian Cabin House",stock:true,usd:1.65,price:7000,
   desc:"눈이 흩날리는 밤 숲속에 지은 새까만 흑요석 오두막이에요.\n벽돌 틈으로 은은한 빛이 새는 어두운 실내에 아치 창, 펫 밥그릇, 빨간 등불과 촛대 장식이 있어요.",list:["눈 내리는 밤 숲 마당","빛이 새는 흑요석 벽돌","아치 창과 펫 밥그릇","빨간 등불과 촛대"],images:[1,2,3,4,5].map(i=>`images/a-obsidian-cabin-${i}.jpg`)},
-{seller:"A",color:"#3b5a66",id:"a-japan-alley",tag:"일본풍",name:"홍등 걸린 일본 밤 골목",en:"Japanese Dark Alley House",stock:true,price:7300,
+{seller:"A",color:"#3b5a66",id:"a-japan-alley",tag:"일본풍",name:"홍등 걸린 일본 밤 골목",en:"Japanese Dark Alley House",stock:true,usd:2.1,price:7700,
   desc:"푸른 안개가 낀 저녁, 붉은 홍등이 걸린 일본풍 뒷골목을 통째로 꾸민 집이에요.\n전봇대와 전선, 횡단보도가 있는 차도 양옆으로 간판 달린 목조 가게들과 나무 술통, 숲이 이어져요.",list:["붉은 홍등과 전봇대","횡단보도가 있는 골목 차도","간판 달린 목조 가게","안개 낀 숲 배경"],images:[1,2,3].map(i=>`images/a-japan-alley-${i}.jpg`)},
-{seller:"A",color:"#5a3d6e",id:"a-doors-halloween",tag:"할로윈",name:"도어즈 눈알 액자 할로윈 하우스",en:"DOORS Halloween House",stock:true,price:6200,
+{seller:"A",color:"#5a3d6e",id:"a-doors-halloween",tag:"할로윈",name:"도어즈 눈알 액자 할로윈 하우스",en:"DOORS Halloween House",stock:true,usd:1.25,price:6400,
   desc:"로블록스 도어즈(DOORS) 분위기로 꾸민 으스스한 할로윈 하우스예요.\n큰 눈알 액자와 검은 샹들리에, 흑백 체크 러그, 알파벳 블록과 별 장식, \"STAY OUT\" 표지판이 있는 거실과 침실이 있어요.",list:["도어즈 눈알 액자","검은 샹들리에와 거미줄","흑백 체크 러그와 별 장식","보라 커튼 창가와 침실"],images:[1,2,3,4].map(i=>`images/a-doors-halloween-${i}.jpg`)},
-{seller:"A",color:"#9fb7c4",id:"a-richman-manor",tag:"럭셔리",name:"분수 정원 부자 대저택",en:"Richman's Manor - House",stock:true,price:8000,
+{seller:"A",color:"#9fb7c4",id:"a-richman-manor",tag:"럭셔리",name:"분수 정원 부자 대저택",en:"Richman's Manor - House",stock:true,usd:2.65,price:8500,
   desc:"분수가 있는 넓은 정원 뒤로 웅장한 3층 저택이 자리한 고급 하우스예요.\n샹들리에 복도와 펫 목욕 공간, 꽃잎 띄운 욕조 욕실, 넓은 거실, 캐노피 침대가 있는 하얀 침실까지 갖췄어요.",list:["분수 정원과 3층 저택","샹들리에 복도와 그랜드 피아노","꽃잎 욕조 욕실","캐노피 침대 하얀 침실"],images:[1,2,3,4,5].map(i=>`images/a-richman-manor-${i}.jpg`)},
-{seller:"A",color:"#2f6f80",id:"a-gothic-rock",tag:"고딕",name:"바위산 고딕 대성당 저택",en:"Gothic Rock Mansion House",stock:true,price:6900,
+{seller:"A",color:"#2f6f80",id:"a-gothic-rock",tag:"고딕",name:"바위산 고딕 대성당 저택",en:"Gothic Rock Mansion House",stock:true,usd:1.85,price:7300,
   desc:"푸른 안개 낀 바위산 사이에 우뚝 선 거대한 고딕 대성당 저택이에요.\n뾰족한 첨탑과 스테인드글라스 창, 아치 발코니가 있고, 안쪽엔 청록색 샹들리에 아래 붉은 책장 서재가 있어요.",list:["뾰족한 첨탑과 십자가","스테인드글라스 창","아치 발코니 복도","샹들리에 서재와 책장"],images:[1,2,3].map(i=>`images/a-gothic-rock-${i}.jpg`)},
-{seller:"A",color:"#c9b98a",id:"a-godly-ancient",tag:"럭셔리",name:"하얀 아치 기둥 신전 하우스",en:"Godly Ancient House",stock:true,price:5800,
+{seller:"A",color:"#c9b98a",id:"a-godly-ancient",tag:"럭셔리",name:"하얀 아치 기둥 신전 하우스",en:"Godly Ancient House",stock:true,usd:0.99,price:6000,
   desc:"하얀 아치와 기둥으로 꾸민 고대 신전 느낌의 우아한 집이에요.\n체크무늬 바닥 위 큰 소파와 계단식 식탁 공간, 장미 액자가 걸린 원형 침대, 아치 거울 세면대가 있어요.",list:["하얀 아치와 기둥","체크무늬 바닥 거실","장미 액자와 원형 침대","아치 거울 세면대"],images:[1,2,3].map(i=>`images/a-godly-ancient-${i}.jpg`)},
-{seller:"A",color:"#8a4fa8",id:"a-kuromi-grind",tag:"캐릭터",name:"쿠로미 보라 펫 상점 하우스",en:"Kuromi Grinding House",stock:true,price:5800,
+{seller:"A",color:"#8a4fa8",id:"a-kuromi-grind",tag:"캐릭터",name:"쿠로미 보라 펫 상점 하우스",en:"Kuromi Grinding House",stock:true,usd:0.99,price:6000,
   desc:"보라색과 핑크로 꾸민 쿠로미 테마의 펫 키우기용 집이에요.\n줄무늬 차양 아래 펫 침대와 장난감이 진열된 선반, 벽에 걸린 큰 쿠로미 얼굴, 쿠로미 인형과 해골 장식이 있어요.",list:["벽에 걸린 큰 쿠로미 얼굴","쿠로미 인형과 해골 장식","줄무늬 차양 진열 선반","펫 침대와 장난감 상자"],images:[1,2].map(i=>`images/a-kuromi-grind-${i}.jpg`)},
-{seller:"A",color:"#c27a2c",id:"a-pumpkin-vine",tag:"가을",name:"호박 덩굴 숲속 오두막",en:"Pumpkinvine Hollow House",stock:true,price:6000,
+{seller:"A",color:"#c27a2c",id:"a-pumpkin-vine",tag:"가을",name:"호박 덩굴 숲속 오두막",en:"Pumpkinvine Hollow House",stock:true,usd:1.15,price:6200,
   desc:"천장까지 호박 덩굴이 뒤덮은 아늑한 숲속 원목 오두막이에요.\n호박 쿠션 침대와 책장, 거미줄 창문 주방, 돈나무 장식, 나란히 놓인 펫 침대와 목욕통이 있어요.",list:["천장을 덮은 호박 덩굴","호박 쿠션 침대와 책장","거미줄 창문 주방","펫 침대와 목욕통 공간"],images:[1,2,3,4].map(i=>`images/a-pumpkin-vine-${i}.jpg`)},
-{seller:"A",color:"#a8763e",id:"a-brown-vintage",tag:"빈티지",name:"호박 곰인형 빈티지 오두막",en:"Brown Vintage House",stock:true,price:5800,
+{seller:"A",color:"#a8763e",id:"a-brown-vintage",tag:"빈티지",name:"호박 곰인형 빈티지 오두막",en:"Brown Vintage House",stock:true,usd:0.99,price:6000,
   desc:"갈색 원목과 머스터드 커튼으로 꾸민 따뜻한 가을 느낌의 빈티지 집이에요.\n줄무늬 벽에 아치형 펫 선반, 커다란 곰인형 소파, 호박 쿠션이 놓인 창가 침대가 있어요.",list:["머스터드 커튼 창가 침대","커다란 곰인형 소파","아치형 펫 목욕 선반","호박 장식과 원형 러그"],images:[1,2,3,4].map(i=>`images/a-brown-vintage-${i}.jpg`)},
-{seller:"A",color:"#3d8fe0",id:"a-galaxy-space",tag:"우주",name:"지구가 보이는 우주선 방",en:"Galaxy Space House",stock:true,price:6000,
+{seller:"A",color:"#3d8fe0",id:"a-galaxy-space",tag:"우주",name:"지구가 보이는 우주선 방",en:"Galaxy Space House",stock:true,usd:1.15,price:6200,
   desc:"하늘색과 흰색으로 꾸민 우주선 느낌의 집이에요.\n둥근 창 너머로 지구와 별이 보이는 침실, 컴퓨터 책상, 판다 인형과 펫 침대가 있고, 네온 계단 위 펫 공간도 있어요.",list:["지구가 보이는 둥근 창","하늘색 침대와 판다 인형","컴퓨터 책상과 게이밍 의자","네온 계단 펫 공간"],images:[1,2].map(i=>`images/a-galaxy-space-${i}.jpg`)},
-{seller:"A",color:"#8a97b0",id:"a-white-apartment",tag:"모던",name:"화이트 블루그레이 원룸",en:"White Apartment House",stock:true,price:5800,
+{seller:"A",color:"#8a97b0",id:"a-white-apartment",tag:"모던",name:"화이트 블루그레이 원룸",en:"White Apartment House",stock:true,usd:0.99,price:6000,
   desc:"하얀 벽에 블루그레이 포인트를 준 깔끔한 모던 원룸 아파트예요.\n줄 조명 아래 주방과 아일랜드 식탁, 꽃 액자가 걸린 침실, 커튼 달린 창가 욕조 욕실이 있어요.",list:["줄 조명 오픈 주방","아일랜드 식탁","꽃 액자 침실과 아치 거울","창가 욕조 욕실"],images:[1,2,3,4].map(i=>`images/a-white-apartment-${i}.jpg`)},
-{seller:"A",color:"#3fa6b8",id:"a-zen-island",tag:"일본풍",name:"벚꽃 도리이 공중 정원 섬",en:"The Zen Island House",stock:true,price:7700,
+{seller:"A",color:"#3fa6b8",id:"a-zen-island",tag:"일본풍",name:"벚꽃 도리이 공중 정원 섬",en:"The Zen Island House",stock:true,usd:2.45,price:8200,
   desc:"물 위에 떠 있는 바위섬을 붉은 도리이와 벚꽃으로 꾸민 동양풍 정원 하우스예요.\n빛나는 분홍 수정, 바위 계단과 등불, 연꽃 연못, 톱니바퀴 장식 오두막이 어우러져 있어요.",list:["붉은 도리이와 벚꽃나무","빛나는 분홍 수정 장식","바위 계단과 등불","연꽃 연못과 대나무"],images:[1,2].map(i=>`images/a-zen-island-${i}.jpg`)},
-{seller:"A",color:"#9a7fd0",id:"a-pokemon-island",tag:"캐릭터",name:"포켓몬 보라숲 무지개 섬",en:"Pokemon Island House",stock:true,price:5800,
+{seller:"A",color:"#9a7fd0",id:"a-pokemon-island",tag:"캐릭터",name:"포켓몬 보라숲 무지개 섬",en:"Pokemon Island House",stock:true,usd:0.99,price:6000,
   desc:"보랏빛 나무가 우거진 하늘섬에 포켓몬들이 모여 사는 집이에요.\n몬스터볼과 열기구, 무지개 아치, 폭포가 흐르는 길을 따라가면 작은 오두막과 펫 침대, 목욕통이 놓인 언덕이 나와요.",list:["곳곳에 놓인 포켓몬 인형","몬스터볼과 열기구 장식","무지개 아치와 폭포","펫 침대와 목욕통 언덕"],images:[1,2,3,4,5].map(i=>`images/a-pokemon-island-${i}.jpg`)},
-{seller:"A",color:"#e6858a",id:"a-cow-farm",tag:"농장",name:"젖소 목장 빨간 헛간",en:"Cow Farm House",stock:true,price:5800,
+{seller:"A",color:"#e6858a",id:"a-cow-farm",tag:"농장",name:"젖소 목장 빨간 헛간",en:"Cow Farm House",stock:true,usd:0.99,price:6000,
   desc:"푸른 언덕 위 빨간 헛간과 풍차가 있는 귀여운 젖소 목장이에요.\n마당엔 젖소 인형과 당근밭, 건초더미가 있고, 분홍빛 헛간 안은 흔들의자와 펫 밥그릇, 젖소 무늬 러그로 꾸몄어요.",list:["빨간 헛간과 풍차","젖소 인형과 당근밭","분홍빛 헛간 실내","흔들의자와 펫 밥그릇"],images:[1,2,3,4].map(i=>`images/a-cow-farm-${i}.jpg`)},
-{seller:"A",color:"#7a5f6a",id:"a-witch-castle",tag:"할로윈",name:"노을 언덕 마녀의 성",en:"Witch Castle House",stock:true,price:5800,
+{seller:"A",color:"#7a5f6a",id:"a-witch-castle",tag:"할로윈",name:"노을 언덕 마녀의 성",en:"Witch Castle House",stock:true,usd:0.99,price:6000,
   desc:"노을 진 언덕 위에 뾰족한 탑이 솟은 마녀의 성이에요.\n앙상한 나무와 RIP 묘비가 있는 마당을 지나면, 거미줄 책장과 해골 촛대, 캐노피 침대가 있는 으스스한 실내가 나와요.",list:["뾰족한 탑이 있는 성","묘비와 앙상한 나무 마당","거미줄 책장과 해골 촛대","캐노피 침대와 펫 밥그릇"],images:[1,2,3,4,5].map(i=>`images/a-witch-castle-${i}.jpg`)},
-{seller:"A",color:"#e8806a",id:"a-kirby-cloud",tag:"캐릭터",name:"별의 커비 노을 구름 하우스",en:"Kirby Cloud House",stock:true,price:6400,
+{seller:"A",color:"#e8806a",id:"a-kirby-cloud",tag:"캐릭터",name:"별의 커비 노을 구름 하우스",en:"Kirby Cloud House",stock:true,usd:1.45,price:6700,
   desc:"노을 진 하늘 아래 별의 커비가 가득한 동화 같은 야외 하우스예요.\n무지개 아치, 컵케이크와 마카롱 장식, 알파벳 블록, 소용돌이 사탕 바닥으로 귀엽게 꾸몄어요.",list:["곳곳에 놓인 커비 인형","노을 하늘과 무지개 아치","컵케이크·마카롱 장식","알파벳 블록과 사탕 바닥"],images:[1,2,3,4,5].map(i=>`images/a-kirby-cloud-${i}.jpg`)},
-{seller:"A",color:"#e79bb0",id:"a-pixel-block",tag:"파스텔",name:"마인크래프트 분홍 픽셀 하우스",en:"Minecraft House",stock:true,price:5800,
+{seller:"A",color:"#e79bb0",id:"a-pixel-block",tag:"파스텔",name:"마인크래프트 분홍 픽셀 하우스",en:"Minecraft House",stock:true,usd:0.99,price:6000,
   desc:"네모난 블록으로 만든 분홍빛 픽셀 감성 집이에요.\n구름이 그려진 하늘색 벽, 하트 장식, 원목 책장과 분홍 소파, 블록 인형들이 놓인 아늑한 방이 있어요.",list:["구름 그려진 하늘색 벽","픽셀 하트·꽃 장식","원목 책장과 분홍 소파","블록 인형과 펫 침대"],images:[1,2,3].map(i=>`images/a-pixel-block-${i}.jpg`)},
-{seller:"A",color:"#4a4650",id:"a-emo-gothic",tag:"고딕",name:"흑백 체크 고딕 원룸",en:"Mini Emo Gothic Black Gray White House",stock:true,price:5800,
+{seller:"A",color:"#4a4650",id:"a-emo-gothic",tag:"고딕",name:"흑백 체크 고딕 원룸",en:"Mini Emo Gothic Black Gray White House",stock:true,usd:0.99,price:6000,
   desc:"검정·회색·흰색으로만 맞춘 아담한 고딕 원룸이에요.\n샹들리에 아래 주방과 원형 창 식탁, 커튼 아치 안쪽 침대, 촛불을 켠 욕실까지 흑백 체크 러그로 통일했어요.",list:["샹들리에 달린 주방","원형 창 앞 작은 식탁","커튼 아치 침실","촛불 욕조와 둥근 거울"],images:[1,2,3].map(i=>`images/a-emo-gothic-${i}.jpg`)},
-{seller:"B",color:"#6b4f3a",id:"b-rainy-cafe",tag:"모던",name:"비 오는 밤 카페 로프트",en:"Cozy Rainy Café Loft Apartment | Tiny Home House",stock:true,price:7100,
+{seller:"B",color:"#6b4f3a",id:"b-rainy-cafe",tag:"모던",name:"비 오는 밤 카페 로프트",en:"Cozy Rainy Café Loft Apartment | Tiny Home House",stock:true,usd:2,price:7500,
   desc:"짙은 갈색 원목으로 꾸민 아늑한 카페 분위기의 로프트예요.\n비 내리는 도시 야경이 보이는 통창, 책장 서재, 체크무늬 욕실이 있어요.",list:["야경이 보이는 통창 거실","긴 식탁과 카페 주방","줄 전구 책장 서재","체크무늬 타일 욕실"],images:[1,2,3,4,5].map(i=>`images/b-rainy-cafe-${i}.jpg`)},
-{seller:"B",color:"#a9bd95",id:"b-sage-maison",tag:"모던",name:"세이지 그린 도시 저택",en:"Sage Maison Living | Soft-Luxe Urban | Tiny Home House",stock:true,price:6700,
+{seller:"B",color:"#a9bd95",id:"b-sage-maison",tag:"모던",name:"세이지 그린 도시 저택",en:"Sage Maison Living | Soft-Luxe Urban | Tiny Home House",stock:true,usd:1.7,price:7100,
   desc:"크림색 벽에 세이지 그린과 연분홍을 더한 높은 층고의 모던 저택이에요.\n샹들리에 아래 거실, 2층 난간, 창밖으로 빌딩 야경이 보이는 침실이 있어요.",list:["샹들리에 복층 거실","세이지 그린 주방","빌딩 야경 창가 침실","행잉 체어와 화분"],images:[1,2,3,4,5].map(i=>`images/b-sage-maison-${i}.jpg`)},
-{seller:"B",color:"#b3aac8",id:"b-plush-cloud",tag:"몽환",name:"구름 인형 꿈나라 하우스",en:"Dreamy Plush Cloud Grind | Gingerbread House",stock:true,price:6700,
+{seller:"B",color:"#b3aac8",id:"b-plush-cloud",tag:"몽환",name:"구름 인형 꿈나라 하우스",en:"Dreamy Plush Cloud Grind | Gingerbread House",stock:true,usd:1.7,price:7100,
   desc:"차분한 파스텔 톤으로 꾸민 인형과 구름이 가득한 집이에요.\n무지개 벽, 반짝이는 별, 와플 장식과 줄지어 놓인 펫 침대가 있어요.",list:["무지개·구름 벽 장식","커다란 곰·판다 인형","와플·마카롱 장식","줄지어 놓인 펫 침대"],images:[1,2,3,4,5].map(i=>`images/b-plush-cloud-${i}.jpg`)},
-{seller:"B",color:"#ee8fc0",id:"b-melody-rainbow",tag:"파스텔",name:"무지개 땡땡이 디저트 하우스",en:"Sweet Melody Rainbow Wonder | Gingerbread House",stock:true,price:6400,
+{seller:"B",color:"#ee8fc0",id:"b-melody-rainbow",tag:"파스텔",name:"무지개 땡땡이 디저트 하우스",en:"Sweet Melody Rainbow Wonder | Gingerbread House",stock:true,usd:1.45,price:6700,
   desc:"분홍 줄무늬와 알록달록한 땡땡이 벽으로 꾸민 달콤한 집이에요.\n무지개 기둥, 마카롱과 와플 쿠션, 도넛 장식과 꽃 모양 러그가 있어요.",list:["무지개 줄무늬 기둥","꽃 모양 러그 거실","마카롱·와플 쿠션","펫 밥그릇 진열대"],images:[1,2,3,4].map(i=>`images/b-melody-rainbow-${i}.jpg`)},
-{seller:"B",color:"#5cc0e0",id:"b-undersea-cartoon",tag:"바다",name:"스폰지밥 비키니 시티 하우스",en:"SpongeBob Bikini Bottom House | Tiny Home House",stock:true,price:6000,
+{seller:"B",color:"#5cc0e0",id:"b-undersea-cartoon",tag:"바다",name:"스폰지밥 비키니 시티 하우스",en:"SpongeBob Bikini Bottom House | Tiny Home House",stock:true,usd:1.15,price:6200,
   desc:"바닷속 만화 마을을 그대로 옮겨 놓은 듯한 하늘색 집이에요.\n꽃무늬 벽, 거품 장식, 햄버거 소품과 닻 무늬 문, 키 모양 테이블이 있어요.",list:["꽃무늬 벽과 거품 장식","캐릭터 러그 거실","닻 무늬 문","배 키 모양 테이블"],images:[1,2,3,4].map(i=>`images/b-undersea-cartoon-${i}.jpg`)},
-{seller:"B",color:"#a99ae0",id:"b-plush-dessert",tag:"몽환",name:"라벤더 고양이 디저트 하우스",en:"Cozy Kawaii Plush Dessert House | Haunted House",stock:true,price:7000,
+{seller:"B",color:"#a99ae0",id:"b-plush-dessert",tag:"몽환",name:"라벤더 고양이 디저트 하우스",en:"Cozy Kawaii Plush Dessert House | Haunted House",stock:true,usd:1.9,price:7400,
   desc:"보랏빛 구름 장식 아래 고양이 인형과 케이크가 가득한 디저트 하우스예요.\n하트가 떠다니는 거실과 와플·컵케이크 진열대가 있어요.",list:["하트가 떠다니는 구름 거실","고양이 인형 장식","케이크·와플 진열대","줄지어 놓인 펫 밥그릇"],images:[1,2,3,4].map(i=>`images/b-plush-dessert-${i}.jpg`)},
-{seller:"B",color:"#f0b6c6",id:"b-pink-gingham",tag:"파스텔",name:"핑크 체크 인형 놀이방",en:"Pink Gingham Dollhouse Nursery | Gingerbread House",stock:true,price:6400,
+{seller:"B",color:"#f0b6c6",id:"b-pink-gingham",tag:"파스텔",name:"핑크 체크 인형 놀이방",en:"Pink Gingham Dollhouse Nursery | Gingerbread House",stock:true,usd:1.45,price:6700,
   desc:"연분홍 체크와 땡땡이 벽지로 꾸민 포근한 인형 놀이방이에요.\n동그란 러그, 풍선, 곰 인형과 케이크 장식이 아기자기하게 놓여 있어요.",list:["체크·땡땡이 벽지","소용돌이 러그 거실","계단 밑 선물 코너","케이크와 곰 인형 장식"],images:[1,2,3].map(i=>`images/b-pink-gingham-${i}.jpg`)},
-{seller:"B",color:"#c9b49a",id:"b-ivory-residence",tag:"모던",name:"아이보리 감성 하우스",en:"Ivory Signature Residence | Queenslander House",stock:true,price:6400,
+{seller:"B",color:"#c9b49a",id:"b-ivory-residence",tag:"모던",name:"아이보리 감성 하우스",en:"Ivory Signature Residence | Queenslander House",stock:true,usd:1.45,price:6700,
   desc:"베이지와 아이보리 톤으로 차분하게 꾸민 모던한 집이에요.\n구름 조명과 행잉 체어, 화분, 줄 전구가 걸린 아늑한 침실이 있어요.",list:["구름 조명 거실과 행잉 체어","줄 전구 장식 침실","별 장식 작업 공간","벽돌 벽 욕실"],images:[1,2,3,4,5].map(i=>`images/b-ivory-residence-${i}.jpg`)},
-{seller:"B",color:"#b04fd8",id:"b-neon-carnival",tag:"네온",name:"네온 카니발 놀이터",en:"Neon Kawaii Playhouse Carnival | Bunker House",stock:true,price:7800,
+{seller:"B",color:"#b04fd8",id:"b-neon-carnival",tag:"네온",name:"네온 카니발 놀이터",en:"Neon Kawaii Playhouse Carnival | Bunker House",stock:true,usd:2.5,price:8300,
   desc:"보라·분홍 네온 불빛이 가득한 카니발 분위기의 놀이 하우스예요.\n열기구 장식, 땡땡이 벽, 줄무늬 차양 가게와 아기자기한 침실이 있어요.",list:["네온 불빛 카니발 거실","열기구와 별 장식","줄무늬 차양 간식 가게","땡땡이 벽 침실"],images:[1,2,3,4].map(i=>`images/b-neon-carnival-${i}.jpg`)},
-{seller:"B",color:"#e8c3dc",id:"b-kawaii-kitty",tag:"파스텔",name:"솜사탕 고양이 놀이방",en:"[Cute] Kawaii Kitty Grind | Queenslander House",stock:true,price:6900,
+{seller:"B",color:"#e8c3dc",id:"b-kawaii-kitty",tag:"파스텔",name:"솜사탕 고양이 놀이방",en:"[Cute] Kawaii Kitty Grind | Queenslander House",stock:true,usd:1.85,price:7300,
   desc:"분홍·하늘·노랑 줄무늬 기둥으로 꾸민 솜사탕 같은 파스텔 방이에요.\n고양이 인형과 컵케이크, 발바닥 쿠션, 동그란 무지개 러그가 있어요.",list:["줄무늬 솜사탕 기둥","동그란 무지개 러그","고양이 인형과 컵케이크","발바닥 쿠션 펫 공간"],images:[1,2,3,4].map(i=>`images/b-kawaii-kitty-${i}.jpg`)},
-{seller:"B",color:"#a77bd6",id:"pastel-bunny",tag:"파스텔",name:"토끼와 병아리의 파스텔 동산",en:"[Cute] Pastel Bunny Fantasy Paradise | Tiny Home House",stock:true,price:6900,
-  desc:"보라빛 숲속에 토끼와 병아리 인형이 가득한 집이에요.\n안은 분홍과 하양으로 꾸며져 있고 토끼 액자가 걸려 있어요.",list:["커다란 토끼·병아리 인형","무지개 네온 정원","토끼 액자 침실","파스텔 거실과 드레스룸"],images:[1,2,3,4,5].map(i=>`images/pastel-bunny-${i}.jpg`)},{seller:"B",color:"#e48ac4",id:"b-bubblegum-bow",tag:"파스텔",name:"풍선껌 리본 하우스",en:"Sweet Bubblegum Bowcore Grind | Family House",stock:true,price:6500,
+{seller:"B",color:"#a77bd6",id:"pastel-bunny",tag:"파스텔",name:"토끼와 병아리의 파스텔 동산",en:"[Cute] Pastel Bunny Fantasy Paradise | Tiny Home House",stock:true,usd:1.85,price:7300,
+  desc:"보라빛 숲속에 토끼와 병아리 인형이 가득한 집이에요.\n안은 분홍과 하양으로 꾸며져 있고 토끼 액자가 걸려 있어요.",list:["커다란 토끼·병아리 인형","무지개 네온 정원","토끼 액자 침실","파스텔 거실과 드레스룸"],images:[1,2,3,4,5].map(i=>`images/pastel-bunny-${i}.jpg`)},{seller:"B",color:"#e48ac4",id:"b-bubblegum-bow",tag:"파스텔",name:"풍선껌 리본 하우스",en:"Sweet Bubblegum Bowcore Grind | Family House",stock:true,usd:1.55,price:6800,
   desc:"분홍 줄무늬 벽에 커다란 리본과 사탕 장식을 단 달콤한 집이에요.\n토끼 인형과 알록달록한 젤리 콩이 바닥 곳곳에 흩어져 있어요.",list:["큰 리본 아치 문","젤리 콩이 깔린 놀이방","토끼 인형 장식","땡땡이 러그 펫 공간"],images:[1,2,3].map(i=>`images/b-bubblegum-bow-${i}.jpg`)},
-{seller:"B",color:"#5a4a66",id:"b-bw-dollhouse",tag:"모노톤",name:"흑백 체크 인형의 집",en:"[Dark] Black & White Dollhouse | Tiny Home House",stock:true,price:5800,
+{seller:"B",color:"#5a4a66",id:"b-bw-dollhouse",tag:"모노톤",name:"흑백 체크 인형의 집",en:"[Dark] Black & White Dollhouse | Tiny Home House",stock:true,usd:1,price:6000,
   desc:"줄무늬 벽과 흑백 체크 바닥으로 꾸민 살짝 어두운 감성의 인형 집이에요.\n검은 샹들리에, 눈 모양 액자, 알파벳 블록 장식이 있어요.",list:["검은 샹들리에 거실","흑백 체크 러그","눈 모양 액자 침실","알파벳 블록 장식"],images:[1,2,3].map(i=>`images/b-bw-dollhouse-${i}.jpg`)},
-{seller:"B",color:"#b7a6dc",id:"b-balloon-unicorn",tag:"몽환",name:"풍선 유니콘 꿈의 집",en:"Pastel Balloon Unicorn Dream | Queenslander House",stock:true,price:6900,
+{seller:"B",color:"#b7a6dc",id:"b-balloon-unicorn",tag:"몽환",name:"풍선 유니콘 꿈의 집",en:"Pastel Balloon Unicorn Dream | Queenslander House",stock:true,usd:1.85,price:7300,
   desc:"연보라빛 구름과 무지개로 벽을 채운 몽글몽글한 유니콘 하우스예요.\n풍선, 컵케이크, 마카롱 기둥과 유니콘 인형이 방마다 놓여 있어요.",list:["무지개·구름 벽 장식","마카롱 기둥 펫 공간","하트 문이 있는 복도","유니콘 인형과 풍선"],images:[1,2,3,4,5].map(i=>`images/b-balloon-unicorn-${i}.jpg`)},
-{seller:"B",color:"#f2a9c4",id:"b-girly-rainbow",tag:"파스텔",name:"무지개 구름 소녀방",en:"Kawaii Girly Grind",stock:true,price:6700,
+{seller:"B",color:"#f2a9c4",id:"b-girly-rainbow",tag:"파스텔",name:"무지개 구름 소녀방",en:"Kawaii Girly Grind",stock:true,usd:1.7,price:7100,
   desc:"분홍 줄무늬 벽에 무지개와 구름 장식을 가득 단 소녀 감성 방이에요.\n열기구 의자, 리본 문, 동물 인형과 펫 밥그릇이 놓여 있어요.",list:["무지개·구름 벽 장식","열기구 모양 의자","리본 장식 하트 문","펫 밥그릇 코너"],images:[1,2,3].map(i=>`images/b-girly-rainbow-${i}.jpg`)},
-{seller:"B",color:"#e68fb4",id:"b-seal-nursery",tag:"파스텔",name:"아기 물범 펫 놀이방",en:"Mamegoma Sanrio Grind House | Tiny Home House",stock:true,price:6700,
+{seller:"B",color:"#e68fb4",id:"b-seal-nursery",tag:"파스텔",name:"아기 물범 펫 놀이방",en:"Mamegoma Sanrio Grind House | Tiny Home House",stock:true,usd:1.7,price:7100,
   desc:"분홍·보라빛으로 꾸민 아기자기한 펫 놀이방이에요.\n아기 물범 인형과 별 러그, 구름 쿠션, 줄지어 놓인 펫 침대가 가득해요.",list:["별 모양 물범 러그","구름 쿠션 휴식 공간","양쪽으로 늘어선 펫 침대","풍선과 사탕 장식"],images:[1,2,3,4,5].map(i=>`images/b-seal-nursery-${i}.jpg`)},
-{seller:"B",color:"#f2a7c3",id:"b-pink-pony",tag:"파스텔",name:"핑크 포니 풍선 파티 하우스",en:"My Little Pony Pinkie Pie House",stock:true,price:6000,
+{seller:"B",color:"#f2a7c3",id:"b-pink-pony",tag:"파스텔",name:"핑크 포니 풍선 파티 하우스",en:"My Little Pony Pinkie Pie House",stock:true,usd:1.15,price:6200,
   desc:"분홍 포니 벽화와 알록달록한 풍선으로 꾸민 파티 하우스예요.\n무지개 소파, 선물 상자, 미끄럼틀과 하트 장식이 가득해요.",list:["분홍 포니 벽화","무지개 소파 거실","미끄럼틀 놀이 공간","선물 상자와 풍선 장식"],images:[1,2,3,4,5].map(i=>`images/b-pink-pony-${i}.jpg`)},
-{seller:"B",color:"#f29ab0",id:"b-dessert-wonderland",tag:"파스텔",name:"디저트 원더랜드 하우스",en:"Kawaii Dessert Wonderland",stock:true,price:7800,
+{seller:"B",color:"#f29ab0",id:"b-dessert-wonderland",tag:"파스텔",name:"디저트 원더랜드 하우스",en:"Kawaii Dessert Wonderland",stock:true,usd:2.5,price:8300,
   desc:"도넛과 와플, 마카롱이 가득한 달콤한 놀이 하우스예요.\n토끼·곰 캐릭터 벽 장식과 미끄럼틀, 땡땡이 침대 방이 있어요.",list:["도넛·와플 디저트 거실","보라색 미끄럼틀 놀이방","캐릭터 벽 장식","땡땡이 이불 침대 방"],images:[1,2,3,4,5].map(i=>`images/b-dessert-wonderland-${i}.jpg`)},
-{seller:"B",color:"#c58ad0",id:"b-dessert-party",tag:"파스텔",name:"보랏빛 디저트 파티룸",en:"Dreamy Pastel Dessert Party",stock:true,price:6700,
+{seller:"B",color:"#c58ad0",id:"b-dessert-party",tag:"파스텔",name:"보랏빛 디저트 파티룸",en:"Dreamy Pastel Dessert Party",stock:true,usd:1.7,price:7100,
   desc:"보라·분홍 줄무늬 벽에 디저트 장식이 가득한 파티 하우스예요.\n토끼 모양 아치 문, 하트 리본 벽, 열기구 의자와 컵케이크 소품이 있어요.",list:["토끼 얼굴 아치 문","하트 리본 장식 벽","열기구 모양 펫 침대","컵케이크와 마카롱 장식"],images:[1,2,3,4].map(i=>`images/b-dessert-party-${i}.jpg`)},
-{seller:"B",color:"#a9a3dc",id:"b-dreamy-plush",tag:"파스텔",name:"꿈빛 리본 인형 하우스",en:"Dreamy Pastel Kawaii Plush",stock:true,price:6500,
+{seller:"B",color:"#a9a3dc",id:"b-dreamy-plush",tag:"파스텔",name:"꿈빛 리본 인형 하우스",en:"Dreamy Pastel Kawaii Plush",stock:true,usd:1.55,price:6800,
   desc:"보라와 하늘색으로 꾸민 몽글몽글한 인형 방이에요.\n큰 리본과 풍선, 곰 인형, 소용돌이 러그가 방마다 놓여 있어요.",list:["리본 장식 펫 침대 코너","소용돌이 러그 거실","칠판과 선물 상자 놀이방","곰 인형 소파와 아치 책장"],images:[1,2,3,4].map(i=>`images/b-dreamy-plush-${i}.jpg`)},
-{seller:"B",color:"#f2a9b8",id:"b-pony-dessert",tag:"파스텔",name:"포니 디저트 카페 하우스",en:"Kawaii Pony Dessert Grind",stock:true,price:6700,
+{seller:"B",color:"#f2a9b8",id:"b-pony-dessert",tag:"파스텔",name:"포니 디저트 카페 하우스",en:"Kawaii Pony Dessert Grind",stock:true,usd:1.7,price:7100,
   desc:"분홍빛 디저트 카페처럼 꾸민 귀여운 집이에요.\n꽃 러그와 딸기 아치 문, 체리와 컵케이크 장식, 동물 인형이 가득해요.",list:["무지개 아치 거실","딸기 모양 아치 문","하트 창문 다락방","체리·컵케이크 디저트 선반"],images:[1,2,3,4].map(i=>`images/b-pony-dessert-${i}.jpg`)},
-{seller:"B",color:"#c08a5a",id:"b-cookie-cottage",tag:"아늑",name:"포근한 쿠키 오두막",en:"[Cute] Cozy Cookie Cottage",stock:true,price:6000,
+{seller:"B",color:"#c08a5a",id:"b-cookie-cottage",tag:"아늑",name:"포근한 쿠키 오두막",en:"[Cute] Cozy Cookie Cottage",stock:true,usd:1.15,price:6200,
   desc:"나무 천장과 갈색 타일 바닥에 하늘색 포인트를 준 아늑한 오두막이에요.\n캐노피 침대와 줄 전구, 쿠키 상자 같은 펫 침대가 있어요.",list:["하늘색 캐노피 침대","줄 전구 장식 거실","원목 주방과 펫 밥그릇","아치 선반 욕실"],images:[1,2,3].map(i=>`images/b-cookie-cottage-${i}.jpg`)},
-{seller:"B",color:"#f2b3c8",id:"b-pastel-cupcake",tag:"파스텔",name:"파스텔 컵케이크 펫룸",en:"Pastel Cupcake House",stock:true,price:6000,
+{seller:"B",color:"#f2b3c8",id:"b-pastel-cupcake",tag:"파스텔",name:"파스텔 컵케이크 펫룸",en:"Pastel Cupcake House",stock:true,usd:1.15,price:6200,
   desc:"마카롱 기둥과 줄무늬 벽으로 꾸민 연분홍 펫 방이에요.\n열기구 장식과 컵케이크 소품, 줄지어 놓인 펫 밥그릇이 있어요.",list:["마카롱 쿠션 기둥","열기구 모양 의자","줄지어 놓인 펫 밥그릇","아치 창문과 선반"],images:[1,2].map(i=>`images/b-pastel-cupcake-${i}.jpg`)},
-{seller:"B",color:"#e79a8f",id:"b-strawberry-plush",tag:"파스텔",name:"딸기 곰인형 꿈나라 하우스",en:"Strawberry Plushie Dream House",stock:true,price:6400,
+{seller:"B",color:"#e79a8f",id:"b-strawberry-plush",tag:"파스텔",name:"딸기 곰인형 꿈나라 하우스",en:"Strawberry Plushie Dream House",stock:true,usd:1.45,price:6700,
   desc:"딸기 장식과 별, 노을빛 창문으로 꾸민 따뜻한 분홍빛 집이에요.\n방마다 곰 인형이 앉아 있고 사탕과 책장이 아기자기하게 놓여 있어요.",list:["곰 인형과 딸기 벽 장식","노을빛 창문 침실","별 장식 아치 문","책장과 펫 침대 공간"],images:[1,2,3,4,5].map(i=>`images/b-strawberry-plush-${i}.jpg`)},
-{seller:"B",color:"#c7a6d8",id:"b-dream-manor",tag:"파스텔",name:"연보라 꿈의 저택",en:"Sanrio Dream Manor",stock:true,price:6700,
+{seller:"B",color:"#c7a6d8",id:"b-dream-manor",tag:"파스텔",name:"연보라 꿈의 저택",en:"Sanrio Dream Manor",stock:true,usd:1.7,price:7100,
   desc:"연보라 줄무늬 벽과 연두색 포인트로 꾸민 넓고 환한 저택이에요.\n구름 러그 거실, 책장 주방, 아늑한 침실과 화분 복도가 이어져요.",list:["구름 러그 넓은 거실","연두 선반 주방과 서재","창가 침대 침실","화분이 놓인 긴 복도"],images:[1,2,3,4,5].map(i=>`images/b-dream-manor-${i}.jpg`)},
-{seller:"B",color:"#d98ab8",id:"candicorn",tag:"파스텔",name:"솜사탕 캔디콘 하우스",en:"Candicorn House",stock:true,price:5800,
-  desc:"분홍, 보라, 하늘색으로 칠한 사탕 같은 집이에요.\n캔디콘 인형과 막대사탕 장식이 곳곳에 놓여 있어요.",list:["사탕 장식 지붕","캔디콘 인형 거실","파스텔 드레스룸","줄무늬 벽 침실"],images:[1,2,3,4,5].map(i=>`images/candicorn-${i}.jpg`)},{seller:"B",color:"#e8a0b8",id:"b-batdragon-park",tag:"파스텔",name:"박쥐용 디저트 공원",en:"Bat Dragon Sweet Park",stock:true,price:6400,
+{seller:"B",color:"#d98ab8",id:"candicorn",tag:"파스텔",name:"솜사탕 캔디콘 하우스",en:"Candicorn House",stock:true,usd:1,price:6000,
+  desc:"분홍, 보라, 하늘색으로 칠한 사탕 같은 집이에요.\n캔디콘 인형과 막대사탕 장식이 곳곳에 놓여 있어요.",list:["사탕 장식 지붕","캔디콘 인형 거실","파스텔 드레스룸","줄무늬 벽 침실"],images:[1,2,3,4,5].map(i=>`images/candicorn-${i}.jpg`)},{seller:"B",color:"#e8a0b8",id:"b-batdragon-park",tag:"파스텔",name:"박쥐용 디저트 공원",en:"Bat Dragon Sweet Park",stock:true,usd:1.45,price:6700,
   desc:"분홍 박쥐용과 동물 인형들이 반겨주는 달콤한 야외 공원이에요.\n딸기 가게와 쿠키 정원, 숲속 피크닉 자리가 있어요.",list:["딸기 장식 미니 가게","커다란 박쥐용 인형","쿠키와 케이크 정원","동물 친구들 피크닉"],images:[1,2,3].map(i=>`images/b-batdragon-park-${i}.jpg`)},
-{seller:"B",color:"#b29ad8",id:"b-lavender-cloud",tag:"몽환",name:"라벤더 구름 고양이 하우스",en:"Lavender Kawaii Cloud House",stock:true,price:6500,
+{seller:"B",color:"#b29ad8",id:"b-lavender-cloud",tag:"몽환",name:"라벤더 구름 고양이 하우스",en:"Lavender Kawaii Cloud House",stock:true,usd:1.55,price:6800,
   desc:"벽과 천장을 몽글몽글한 구름으로 덮은 라벤더빛 집이에요.\n고양이·곰 캐릭터 벽 장식과 풍선, 사탕 러그가 있어요.",list:["구름으로 덮인 벽과 천장","고양이·곰 캐릭터 장식","별 모양 러그 펫 공간","발바닥 장식 피아노 방"],images:[1,2,3,4].map(i=>`images/b-lavender-cloud-${i}.jpg`)},
-{seller:"B",color:"#f0a6c6",id:"b-candy-sweet",tag:"파스텔",name:"마카롱 캔디 하우스",en:"Candy Sweetcore Pastel House",stock:true,price:6200,
+{seller:"B",color:"#f0a6c6",id:"b-candy-sweet",tag:"파스텔",name:"마카롱 캔디 하우스",en:"Candy Sweetcore Pastel House",stock:true,usd:1.3,price:6500,
   desc:"마카롱처럼 쌓인 기둥과 체크 벽지로 꾸민 달콤한 집이에요.\n구름 장식과 사탕, 곰 인형이 방 곳곳에 놓여 있어요.",list:["마카롱 기둥과 구름 아치","소용돌이 사탕 러그","줄무늬 차양 가게 코너","책장과 간식 테이블"],images:[1,2,3,4,5].map(i=>`images/b-candy-sweet-${i}.jpg`)},
-{seller:"B",color:"#a98bd6",id:"b-mofu",tag:"파스텔",name:"모후모후 판다 인형방",en:"Mofu Mofu Kawaii Room",stock:true,price:7800,
+{seller:"B",color:"#a98bd6",id:"b-mofu",tag:"파스텔",name:"모후모후 판다 인형방",en:"Mofu Mofu Kawaii Room",stock:true,usd:2.5,price:8300,
   desc:"보라·분홍빛으로 꾸민 말랑말랑한 인형 방이에요.\n판다와 귀여운 캐릭터 벽화, 과자 장식, 구름 하늘 피크닉 방이 있어요.",list:["캐릭터 벽화 거실","판다 인형과 과자 장식","무지개 러그 놀이방","구름 하늘 피크닉 방"],images:[1,2,3,4,5].map(i=>`images/b-mofu-${i}.jpg`)},
-{seller:"B",color:"#e8a7c4",id:"b-pupcake",tag:"파스텔",name:"컵케이크 강아지 하우스",en:"Pupcake House",stock:true,price:6000,
+{seller:"B",color:"#e8a7c4",id:"b-pupcake",tag:"파스텔",name:"컵케이크 강아지 하우스",en:"Pupcake House",stock:true,usd:1.15,price:6200,
   desc:"커다란 컵케이크 모양 지붕에 강아지 인형이 매달린 귀여운 집이에요.\n안은 파스텔 무지개 색으로 꾸민 펫 놀이방이에요.",list:["컵케이크 모양 외관","분홍 나무 언덕 정원","무지개 벽 펫 놀이방","펫 밥그릇과 침대"],images:[1,2,3,4].map(i=>`images/b-pupcake-${i}.jpg`)},
-{seller:"B",color:"#d79ad6",id:"b-rainbow-pet",tag:"파스텔",name:"무지개 펫 놀이방",en:"Safari Home House",stock:true,price:6900,
+{seller:"B",color:"#d79ad6",id:"b-rainbow-pet",tag:"파스텔",name:"무지개 펫 놀이방",en:"Safari Home House",stock:true,usd:1.85,price:7300,
   desc:"무지개 아치와 구름 장식으로 꾸민 파스텔 펫 놀이방이에요.\n토끼 인형과 펫 침대, 잔디밭 피크닉 공간까지 있어요.",list:["무지개 아치 놀이방","줄지어 놓인 펫 침대","잔디밭 피크닉 정원","컵케이크 장식 선반"],images:[1,2,3,4].map(i=>`images/b-rainbow-pet-${i}.jpg`)},
-{seller:"B",color:"#55555a",id:"mono-panda",tag:"모노톤",name:"흑백 쿠키 판다 하우스",en:"Queenslander House",stock:true,price:7300,
-  desc:"검정과 하양으로만 꾸민 귀여운 흑백 집이에요.\n판다와 토끼 인형, 쿠키 쿠션, 발바닥 무늬가 곳곳에 있어요.",list:["줄무늬 천장 거실","판다·토끼 인형 코너","꽃 모양 러그","땡땡이 벽 드레스룸"],images:[1,2,3,4].map(i=>`images/mono-panda-${i}.jpg`)},{seller:"B",color:"#e09a9a",id:"b-pink-flower",tag:"파스텔",name:"분홍 꽃잎 코티지",en:"Queenslander House",stock:true,price:6900,
+{seller:"B",color:"#55555a",id:"mono-panda",tag:"모노톤",name:"흑백 쿠키 판다 하우스",en:"Queenslander House",stock:true,usd:2.15,price:7700,
+  desc:"검정과 하양으로만 꾸민 귀여운 흑백 집이에요.\n판다와 토끼 인형, 쿠키 쿠션, 발바닥 무늬가 곳곳에 있어요.",list:["줄무늬 천장 거실","판다·토끼 인형 코너","꽃 모양 러그","땡땡이 벽 드레스룸"],images:[1,2,3,4].map(i=>`images/mono-panda-${i}.jpg`)},{seller:"B",color:"#e09a9a",id:"b-pink-flower",tag:"파스텔",name:"분홍 꽃잎 코티지",en:"Queenslander House",stock:true,usd:1.85,price:7300,
   desc:"연분홍과 하양으로 꾸민 아늑한 코티지예요.\n바닥 곳곳에 꽃 쿠션이 놓여 있고 아치형 창문과 샹들리에가 있어요.",list:["꽃 쿠션 거실","분홍 주방과 샹들리에","캐노피 침대 침실","아치 창문 복도"],images:[1,2,3,4,5].map(i=>`images/b-pink-flower-${i}.jpg`)},
-{seller:"B",color:"#3f8a5c",id:"racetrack-xmas-park",tag:"윈터",name:"크리스마스 놀이공원 마을",en:"Racetrack House",stock:true,price:7500,
-  desc:"커다란 트리를 중심으로 관람차와 회전목마가 있는 크리스마스 마을이에요.\n과자 지붕 집들이 늘어선 거리와 알록달록한 불빛 길이 이어져요.",list:["반짝이는 대형 트리","관람차와 회전목마","과자 지붕 집 거리","순록과 펭귄 장식"],images:[1,2,3,4,5].map(i=>`images/racetrack-xmas-park-${i}.jpg`)},{seller:"B",color:"#b8432f",id:"b-city-xmas",tag:"윈터",name:"도시 야경 크리스마스 하우스",en:"Tiny House",stock:true,price:7100,
+{seller:"B",color:"#3f8a5c",id:"racetrack-xmas-park",tag:"윈터",name:"크리스마스 놀이공원 마을",en:"Racetrack House",stock:true,usd:2.3,price:8000,
+  desc:"커다란 트리를 중심으로 관람차와 회전목마가 있는 크리스마스 마을이에요.\n과자 지붕 집들이 늘어선 거리와 알록달록한 불빛 길이 이어져요.",list:["반짝이는 대형 트리","관람차와 회전목마","과자 지붕 집 거리","순록과 펭귄 장식"],images:[1,2,3,4,5].map(i=>`images/racetrack-xmas-park-${i}.jpg`)},{seller:"B",color:"#b8432f",id:"b-city-xmas",tag:"윈터",name:"도시 야경 크리스마스 하우스",en:"Tiny House",stock:true,usd:2,price:7500,
   desc:"창밖으로 불 켜진 빌딩 숲이 보이는 크리스마스 집이에요.\n빨강·초록 리본과 트리로 꾸민 거실, 주방, 욕실이 이어져요.",list:["야경 창가 트리 거실","리본 장식 주방","아치 선반 펫 공간","빨강·초록 욕실"],images:[1,2,3,4,5].map(i=>`images/b-city-xmas-${i}.jpg`)},
-{seller:"B",color:"#3b4fb8",id:"lunar-night",tag:"일본풍",name:"달밤의 벚꽃 마을",en:"Lunar House",stock:true,price:8400,
+{seller:"B",color:"#3b4fb8",id:"lunar-night",tag:"일본풍",name:"달밤의 벚꽃 마을",en:"Lunar House",stock:true,usd:2.95,price:8900,
   desc:"별이 쏟아지는 밤하늘 아래 일본식 마을을 꾸민 집이에요.\n보라색 벚꽃 나무와 도리이, 등불 길이 이어지고, 실내는 나무 바닥과 미닫이 문으로 차분하게 맞췄어요.",
   list:["은하수 밤하늘 정원","보라 벚꽃과 도리이 길","미닫이 문 거실과 주방","펫 동상이 있는 언덕 제단"],
-  images:[1,2,3,4,5].map(i=>`images/lunar-night-${i}.jpg`)},{seller:"B",color:"#b0505a",id:"racetrack-xmas",tag:"윈터",name:"눈 내린 회전목마 마을",en:"Racetrack House",stock:true,price:7000,
+  images:[1,2,3,4,5].map(i=>`images/lunar-night-${i}.jpg`)},{seller:"B",color:"#b0505a",id:"racetrack-xmas",tag:"윈터",name:"눈 내린 회전목마 마을",en:"Racetrack House",stock:true,usd:1.9,price:7400,
   desc:"눈 쌓인 숲 한가운데 회전목마가 돌아가는 크리스마스 마을이에요.\n지팡이 사탕과 리스로 꾸민 가게들이 광장을 둘러싸고 있어요.",list:["가운데 회전목마","리스 장식 가게 거리","지팡이 사탕 테이블","눈사람과 펭귄"],images:[1,2,3,4,5].map(i=>`images/racetrack-xmas-${i}.jpg`)},
-{seller:"B",color:"#e58ab8",id:"b-pink-toyroom",tag:"파스텔",name:"핑크 땡땡이 장난감 방",en:"Bunker House",stock:true,price:7100,
+{seller:"B",color:"#e58ab8",id:"b-pink-toyroom",tag:"파스텔",name:"핑크 땡땡이 장난감 방",en:"Bunker House",stock:true,usd:2,price:7500,
   desc:"온통 분홍빛 땡땡이와 줄무늬로 꾸민 장난감 방이에요.\n인형과 사탕, 리본 장식이 바닥까지 가득 놓여 있어요.",list:["땡땡이 벽과 리본 장식","인형 진열 선반","십자 모양 러그","사탕·컵케이크 소품"],images:[1,2,3,4,5].map(i=>`images/b-pink-toyroom-${i}.jpg`)},
-{seller:"B",color:"#3a8fb0",id:"b-undersea-mansion",tag:"바다",name:"바닷속 신전 저택",en:"Family House",stock:true,price:7500,
+{seller:"B",color:"#3a8fb0",id:"b-undersea-mansion",tag:"바다",name:"바닷속 신전 저택",en:"Family House",stock:true,usd:2.3,price:8000,
   desc:"물고기와 게 인형이 헤엄치는 바닷속에 지은 기둥 저택이에요.\n안은 샹들리에와 기둥으로 꾸민 우아한 거실과 침실이 있어요.",list:["기둥이 있는 신전 외관","산호와 해초 정원","샹들리에 거실과 주방","물이 흐르는 욕실"],images:[1,2,3,4,5].map(i=>`images/b-undersea-mansion-${i}.jpg`)},
-{seller:"B",color:"#c98aa6",id:"b-pink-checker",tag:"로맨틱",name:"핑크 블랙 체크 공주방",en:"Queenslander House",stock:true,price:7100,
+{seller:"B",color:"#c98aa6",id:"b-pink-checker",tag:"로맨틱",name:"핑크 블랙 체크 공주방",en:"Queenslander House",stock:true,usd:2,price:7500,
   desc:"분홍과 검정으로 꾸민 공주풍 집이에요.\n체크무늬 바닥에 구름 모양 장식, 리본과 드레스룸이 있어요.",list:["체크무늬 바닥 침실","구름 아치 화장대","옷이 가득한 드레스룸","책장과 조명이 있는 라운지"],images:[1,2,3,4].map(i=>`images/b-pink-checker-${i}.jpg`)},
-{seller:"B",color:"#5b4a9e",id:"b-bat-polka",tag:"몽환",name:"보라 땡땡이 박쥐 펫 하우스",en:"Queenslander House",stock:true,price:7100,
+{seller:"B",color:"#5b4a9e",id:"b-bat-polka",tag:"몽환",name:"보라 땡땡이 박쥐 펫 하우스",en:"Queenslander House",stock:true,usd:2,price:7500,
   desc:"보라색과 검정 땡땡이 무늬로 꾸민 아기자기한 펫 하우스예요.\n박쥐 장식과 거미줄, 컵케이크와 펫 인형이 곳곳에 있어요.",list:["박쥐 장식 아치 입구","땡땡이 러그 펫 공간","줄지어 놓인 펫 침대","컵케이크와 풍선 장식"],images:[1,2,3,4].map(i=>`images/b-bat-polka-${i}.jpg`)},
-{seller:"B",color:"#e3a6b8",id:"b-pastel-xmas",tag:"파스텔",name:"파스텔 크리스마스 과자 하우스",en:"Gingerbread House",stock:true,price:7500,
+{seller:"B",color:"#e3a6b8",id:"b-pastel-xmas",tag:"파스텔",name:"파스텔 크리스마스 과자 하우스",en:"Gingerbread House",stock:true,usd:2.3,price:8000,
   desc:"분홍과 하늘색으로 꾸민 크리스마스 과자 집이에요.\n진저브레드 쿠키, 사탕 장식, 곰 인형과 선물 상자가 가득해요.",list:["반짝이는 파스텔 트리","진저브레드 쿠키 장식","곰 인형 진열장","선물 상자와 눈사람"],images:[1,2,3,4,5].map(i=>`images/b-pastel-xmas-${i}.jpg`)},
-{seller:"B",color:"#6a4aa8",id:"b-purple-moon",tag:"몽환",name:"보랏빛 달밤 펫 하우스",en:"Hollywood House",stock:true,price:7100,
+{seller:"B",color:"#6a4aa8",id:"b-purple-moon",tag:"몽환",name:"보랏빛 달밤 펫 하우스",en:"Hollywood House",stock:true,usd:2,price:7500,
   desc:"보라색 벽에 달과 구름, 별 장식을 단 몽환적인 집이에요.\n펫 침대와 밥그릇이 줄지어 있고 달빛 펫 인형이 곳곳에 앉아 있어요.",list:["달·구름 장식 거실","줄지어 놓인 펫 침대","달빛 펫 인형","동그란 에그 체어 라운지"],images:[1,2,3,4,5].map(i=>`images/b-purple-moon-${i}.jpg`)},
-{seller:"B",color:"#2f5f7a",id:"b-night-city",tag:"도시",name:"눈 내리는 밤의 도시 광장",en:"Queenslander House",stock:true,price:7800,
+{seller:"B",color:"#2f5f7a",id:"b-night-city",tag:"도시",name:"눈 내리는 밤의 도시 광장",en:"Queenslander House",stock:true,usd:2.5,price:8300,
   desc:"불 켜진 건물들 사이로 큰 트리가 서 있는 겨울밤 도시예요.\n가로등 거리와 빨간 상점, 발코니 달린 건물들이 이어져요.",list:["트리가 있는 중앙 광장","가로등이 켜진 거리","빨간 간판 상점","리스 장식 발코니 건물"],images:[1,2,3,4,5].map(i=>`images/b-night-city-${i}.jpg`)},
-{seller:"B",color:"#8a3a5a",id:"b-halloween-cat",tag:"할로윈",name:"할로윈 고양이 서커스 저택",en:"Queenslander House",stock:true,price:7100,
+{seller:"B",color:"#8a3a5a",id:"b-halloween-cat",tag:"할로윈",name:"할로윈 고양이 서커스 저택",en:"Queenslander House",stock:true,usd:2,price:7500,
   desc:"자주색 줄무늬 벽과 주황 기둥으로 꾸민 할로윈 저택이에요.\n호박과 거미줄 장식 사이로 통통한 고양이 인형이 곳곳에 있어요.",list:["샹들리에 달린 넓은 홀","거미줄 러그와 해골 카펫","호박 진열장","고양이 인형 서재"],images:[1,2,3,4,5].map(i=>`images/b-halloween-cat-${i}.jpg`)},
 ];
 /* 지금 보여줄 업자: "A" / "B" / "ALL" */
@@ -438,24 +445,39 @@ $("#shopName").textContent=SHOP_NAME;
 $("#home").addEventListener("click",e=>{e.preventDefault();if(location.hash)history.replaceState(null,"",location.pathname+location.search);scrollTo({top:0,behavior:RM?"auto":"smooth"})});
 
 /* 탭 */
-const BANDS=[["전체",()=>true],["~6천원",p=>p<=6000],["6천원대",p=>p>6000&&p<7000],["7천원대",p=>p>=7000&&p<8000],["8천원~",p=>p>=8000]].filter(([n,f],i)=>!i||LIST.some(h=>f(pr(h))));
+const BANDS=[["전체",()=>true],["6천원대",p=>p<7000],["7천원대",p=>p>=7000&&p<8000],["8천원~",p=>p>=8000]].filter(([n,f],i)=>!i||LIST.some(h=>f(pr(h))));
 let cur="전체";
 $("#tabs").innerHTML=BANDS.map(([t])=>`<button class="tab" aria-pressed="${t===cur}" data-t="${esc(t)}">${esc(t)}</button>`).join("");
 
+/* 찜 (이 기기·브라우저에 저장) */
+const HEART=`<svg class="i" viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>`;
+let WISH=[];try{WISH=JSON.parse(localStorage.getItem("wish")||"[]").filter(id=>LIST.some(h=>h.id===id))}catch(e){}
+let wishMode=false;
+const isW=id=>WISH.includes(id);
+function saveW(){try{localStorage.setItem("wish",JSON.stringify(WISH))}catch(e){}}
+function wishUI(){const n=WISH.length;$("#wishN").textContent=n;$("#wishBtn").classList.toggle("has",n>0);$("#wishBtn").setAttribute("aria-pressed",wishMode)}
+function toggleW(id){const on=!isW(id);WISH=on?[id,...WISH]:WISH.filter(x=>x!==id);saveW();wishUI();
+ document.querySelectorAll(`.heart[data-id="${CSS.escape(id)}"]`).forEach(b=>{b.setAttribute("aria-pressed",on);b.setAttribute("aria-label",on?"찜 취소":"찜하기")});
+ if(curId===id&&$("#ov").classList.contains("on"))$("#dWish").setAttribute("aria-pressed",on);
+ showToast(on?"찜 목록에 담았어요":"찜 목록에서 뺐어요");
+ if(wishMode&&!on)drawList()}
+
 /* 카드 */
 function drawList(){
- const list=LIST.map((h,k)=>({h,k})).filter(({h})=>(BANDS.find(b=>b[0]===cur)||BANDS[0])[1](pr(h)));
+ const list=LIST.map((h,k)=>({h,k})).filter(({h})=>(!wishMode||isW(h.id))&&(BANDS.find(b=>b[0]===cur)||BANDS[0])[1](pr(h)));
+ if(wishMode&&$("#sort").value==="new")list.sort((a,b)=>WISH.indexOf(a.h.id)-WISH.indexOf(b.h.id));
+ $("#lt").textContent=wishMode?"찜한 집":"전체 하우스";
  const so=$("#sort").value;
  if(so==="name")list.sort((a,b)=>a.h.name.localeCompare(b.h.name,"ko"));
  if(so==="low")list.sort((a,b)=>pr(a.h)-pr(b.h));
  if(so==="high")list.sort((a,b)=>pr(b.h)-pr(a.h));
  list.sort((a,b)=>has(b.h)-has(a.h));
  $("#lc").textContent=list.length;
- $("#list").innerHTML=list.length?list.map(({h},k)=>`<button class="card${has(h)?"":" out"}" data-id="${esc(h.id)}">
-  <div class="ph"><img src="${esc(h.images[0])}" alt="${esc(h.name)}" width="1080" height="608" ${k<4?'fetchpriority="high"':'loading="lazy"'} decoding="async"><span class="cnt">${pic}${h.images.length}</span></div>
+ $("#list").innerHTML=list.length?list.map(({h},k)=>`<div class="card${has(h)?"":" out"}" data-id="${esc(h.id)}" role="button" tabindex="0" aria-label="${esc(h.name)}">
+  <div class="ph"><img src="${esc(h.images[0])}" alt="${esc(h.name)}" width="1080" height="608" ${k<4?'fetchpriority="high"':'loading="lazy"'} decoding="async"><span class="cnt">${pic}${h.images.length}</span><button class="heart" type="button" data-id="${esc(h.id)}" aria-pressed="${isW(h.id)}" aria-label="${isW(h.id)?"찜 취소":"찜하기"}">${HEART}</button></div>
   <div class="cb"><span class="tg">${esc(h.tag||"")}</span><span class="nm">${esc(h.name)}</span>
   <div class="row"><span class="pr">${won(pr(h))}</span><span class="st${has(h)?"":" none"}">${stHTML(h)}</span></div></div>
- </button>`).join(""):`<div class="empty">등록된 집이 없어요.</div>`;
+ </div>`).join(""):(wishMode?`<div class="empty">${HEART}아직 찜한 집이 없어요.<br>마음에 드는 집의 하트를 눌러 보세요.</div>`:`<div class="empty">등록된 집이 없어요.</div>`);
  document.querySelectorAll(".ph img").forEach(im=>{const d=()=>im.classList.add("ld");im.complete?d():im.addEventListener("load",d,{once:true})});
 }
 
@@ -473,6 +495,7 @@ function open(id){
  $("#dList").innerHTML=(h.list||[]).map(t=>`<li>${ok}<span>${esc(t)}</span></li>`).join("");
  $("#dPrice").textContent=won(pr(h));
  const s=$("#dStock");s.className="st"+(has(h)?"":" none");s.innerHTML=stHTML(h);
+ $("#dWish").setAttribute("aria-pressed",isW(id));
  $("#ov").classList.add("on");document.documentElement.style.overflow="hidden";
  track.scrollLeft=0;mark();
 }
@@ -481,7 +504,10 @@ function route(){const id=decodeURIComponent(location.hash.slice(1));if(id&&LIST
 
 $("#tabs").addEventListener("click",e=>{const b=e.target.closest(".tab");if(!b)return;cur=b.dataset.t;document.querySelectorAll(".tab").forEach(t=>t.setAttribute("aria-pressed",t===b));drawList()});
 $("#sort").addEventListener("change",drawList);
-$("#list").addEventListener("click",e=>{const c=e.target.closest(".card");if(!c)return;if(location.hash==="#"+c.dataset.id)open(c.dataset.id);else location.hash=c.dataset.id});
+$("#list").addEventListener("keydown",e=>{if(e.key!=="Enter"&&e.key!==" ")return;const c=e.target.closest(".card");if(!c||e.target.closest(".heart"))return;e.preventDefault();location.hash=c.dataset.id});
+$("#wishBtn").addEventListener("click",()=>{wishMode=!wishMode;wishUI();drawList();const t=$("#lt").getBoundingClientRect().top;if(t<0||t>innerHeight)$(".sh.all").scrollIntoView({behavior:RM?"auto":"smooth"})});
+$("#dWish").addEventListener("click",()=>{if(curId)toggleW(curId)});
+$("#list").addEventListener("click",e=>{const hb=e.target.closest(".heart");if(hb){e.stopPropagation();toggleW(hb.dataset.id);return}const c=e.target.closest(".card");if(!c)return;if(location.hash==="#"+c.dataset.id)open(c.dataset.id);else location.hash=c.dataset.id});
 $("#thumbs").addEventListener("click",e=>{const b=e.target.closest(".tb");if(b)go(+b.dataset.j)});
 $("#prev").addEventListener("click",()=>go(idx-1));
 $("#next").addEventListener("click",()=>go(idx+1));
@@ -492,7 +518,7 @@ document.addEventListener("keydown",e=>{if(!$("#ov").classList.contains("on"))re
 addEventListener("hashchange",route);
 
 const hdr=$("#hdr"),tt=$("#totop");
-addEventListener("scroll",()=>{hdr.classList.toggle("sc",scrollY>8);$("#tools").classList.toggle("sc",$("#tools").getBoundingClientRect().top<=57);tt.classList.toggle("on",scrollY>700)},{passive:true});
+addEventListener("scroll",()=>{hdr.classList.toggle("sc",scrollY>8);$("#tools").classList.toggle("sc",$("#tools").getBoundingClientRect().top<=61);tt.classList.toggle("on",scrollY>700)},{passive:true});
 tt.addEventListener("click",()=>scrollTo({top:0,behavior:RM?"auto":"smooth"}));
 
 /* 폰에서 아래로 끌어내려 닫기 */
@@ -517,7 +543,7 @@ $("#share").addEventListener("click",async()=>{
  setTimeout(()=>{b.classList.remove("done");b.querySelector("span").textContent="링크 복사"},1800);
 });
 
-drawList();route();
+wishUI();drawList();route();
 }
 </script>
 <div class="toast" id="toast"></div>
