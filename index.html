@@ -52,6 +52,12 @@ header.sc{border-color:var(--line)}
 .sh{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin:32px 0 0}
 .sh h2{margin:0;font-size:20px;letter-spacing:-.025em;display:flex;align-items:baseline;gap:8px}
 .lc{font-size:15px;font-weight:500;color:var(--sub)}
+.sr{display:flex;align-items:center;gap:8px}
+.shuf{width:36px;height:36px;border-radius:50%;border:1px solid var(--line2);background:none;color:var(--ink);display:grid;place-items:center;cursor:pointer;transition:background .3s var(--soft),transform .2s var(--spring)}
+.shuf svg{width:17px;height:17px;transition:transform .5s var(--e)}
+.shuf:active{transform:scale(.92)}
+.shuf.spin svg{transform:rotate(360deg)}
+.shuf[hidden]{display:none}
 .sort{flex:none;height:36px;border-radius:999px;border:1px solid var(--line2);background:var(--bg);color:var(--ink);padding:0 32px 0 14px;font-size:14px;font-weight:500;cursor:pointer;-webkit-appearance:none;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%238b8b94' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center}
 .tools{position:sticky;top:60px;z-index:9;background:rgba(12,12,14,.92);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid transparent;transition:border-color .2s;padding:14px 0;margin-inline:calc(-1 * max(24px,env(safe-area-inset-left)));padding-inline:max(24px,env(safe-area-inset-left))}
 .tools.sc{border-color:var(--line)}
@@ -100,6 +106,7 @@ header.sc{border-color:var(--line)}
  .tools{margin-inline:-16px;padding:12px 16px}
  .hero{padding:28px 0 4px}.hero p{font-size:14px}
  .sh{margin-top:24px}.sh h2{font-size:18px}.lc{font-size:14px}
+ .shuf{width:34px;height:34px}
  .sort{height:34px;font-size:13.5px;padding:0 28px 0 12px;background-position:right 10px center}
  .tabs{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:6px}
  .tab{height:34px;padding:0 6px;font-size:13.5px}
@@ -196,7 +203,7 @@ footer{padding:12px 0 36px;color:var(--faint);font-size:12px;text-align:center}
     <p>여러 테마로 꾸며진 하우스를 구경하고, 마음에 드는 집을 골라보세요.</p>
   </section>
   <div class="sh all"><h2><span id="lt">전체 하우스</span> <span class="lc" id="lc"></span></h2>
-    <select class="sort" id="sort" aria-label="정렬"><option value="rand">랜덤순</option><option value="new">최신순</option><option value="low">낮은 가격순</option><option value="high">높은 가격순</option><option value="name">이름순</option></select>
+    <div class="sr"><button class="shuf" id="shuf" type="button" aria-label="다시 섞기" title="다시 섞기"><svg class="i" viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 15.5-6.2L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-15.5 6.2L3 16"/><path d="M3 21v-5h5"/></svg></button><select class="sort" id="sort" aria-label="정렬"><option value="rand">랜덤순</option><option value="new">최신순</option><option value="low">낮은 가격순</option><option value="high">높은 가격순</option><option value="name">이름순</option></select></div>
   </div>
   <div class="tools" id="tools">
     <div class="tabs" id="tabs"></div>
@@ -240,6 +247,8 @@ footer{padding:12px 0 36px;color:var(--faint);font-size:12px;text-align:center}
 const SHOP_NAME = "하우스 샘플";
 const PRICE = 7000;
 const HOUSES = [
+{seller:"A",color:"#c9482f",id:"a-witch-sunset-isle",tag:"할로윈",name:"노을 공중섬 박쥐용 마녀 저택",en:"🧙🏻‍♀️ Gothic Witch Haunted Mansion - House",stock:true,usd:1.95,price:7400,
+  desc:"붉은 노을 하늘에 떠 있는 공중섬 위, 지붕에 커다란 박쥐용이 앉은 으스스한 마녀 저택이에요.\n단풍 숲과 빛나는 버섯 나무, 덩굴이 늘어진 절벽 계단을 따라 내려가면 보물을 실은 해적선과 붉은 동굴 선착장이 나와요.",list:["박쥐용이 앉은 저택 지붕","노을 속 공중섬과 단풍 숲","보물 실은 해적선","붉은 동굴 선착장"],images:[1,2,3,4,5].map(i=>`images/a-witch-sunset-isle-${i}.jpg`)},
 {seller:"A",color:"#2a3f8a",id:"a-witch-haunted",tag:"고딕",name:"달밤 숲속 마녀의 유령 저택",en:"🧙🏻‍♀️ Gothic Witch Haunted Mansion - House",stock:true,usd:2.75,price:8600,
   desc:"푸른 달빛이 비치는 숲속, 철문 너머에 우뚝 선 마녀의 고딕 저택이에요.\n긴 커튼과 아치 창이 이어진 넓은 실내에 체크무늬 바닥과 화분, 촛불이 켜진 마법 책상, 하얀 유령 인형, 검은 샹들리에가 걸린 2층 난간 홀이 있어요.",list:["달빛 숲속 고딕 저택","촛불 켠 마법 책상","하얀 유령 인형","샹들리에 2층 난간 홀"],images:[1,2,3,4,5].map(i=>`images/a-witch-haunted-${i}.jpg`)},
 {seller:"A",color:"#b08a78",id:"a-pudding-pup",tag:"겨울",name:"크리스마스 푸딩 강아지 마을",en:"Christmas Pudding Pup Village 🍪 | Cozy Winter House + Grinding Area | Family Home [111]",stock:true,usd:2.5,price:8300,
@@ -484,7 +493,7 @@ function toggleW(id){const on=!isW(id);WISH=on?[id,...WISH]:WISH.filter(x=>x!==i
  if(wishMode&&!on)redraw()}
 
 /* 새로고침할 때마다 섞이는 순서 */
-const RAND=new Map();{const a=LIST.map(h=>h.id);for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}a.forEach((id,i)=>RAND.set(id,i))}
+const RAND=new Map();function shuffle(){const a=LIST.map(h=>h.id);for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}a.forEach((id,i)=>RAND.set(id,i))}shuffle();
 
 /* 카드 */
 function redraw(){const g=$("#list");if(RM)return drawList();g.classList.add("fade");setTimeout(()=>{drawList();g.classList.remove("fade")},180)}
@@ -529,7 +538,8 @@ function close(fromHash){$("#ov").classList.remove("on");document.documentElemen
 function route(){const id=decodeURIComponent(location.hash.slice(1));if(id&&LIST.some(h=>h.id===id))open(id);else close(true)}
 
 $("#tabs").addEventListener("click",e=>{const b=e.target.closest(".tab");if(!b)return;cur=b.dataset.t;document.querySelectorAll(".tab").forEach(t=>t.setAttribute("aria-pressed",t===b));redraw()});
-$("#sort").addEventListener("change",redraw);
+$("#sort").addEventListener("change",()=>{$("#shuf").hidden=$("#sort").value!=="rand";redraw()});
+$("#shuf").addEventListener("click",()=>{const b=$("#shuf");b.classList.remove("spin");void b.offsetWidth;b.classList.add("spin");setTimeout(()=>b.classList.remove("spin"),520);shuffle();redraw()});
 $("#list").addEventListener("keydown",e=>{if(e.key!=="Enter"&&e.key!==" ")return;const c=e.target.closest(".card");if(!c||e.target.closest(".heart"))return;e.preventDefault();location.hash=c.dataset.id});
 $("#wishBtn").addEventListener("click",()=>{wishMode=!wishMode;wishUI();redraw();const t=$("#lt").getBoundingClientRect().top;if(t<0||t>innerHeight)$(".sh.all").scrollIntoView({behavior:RM?"auto":"smooth"})});
 $("#dWish").addEventListener("click",()=>{if(curId)toggleW(curId)});
